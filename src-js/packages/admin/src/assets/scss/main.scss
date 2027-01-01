@@ -1,0 +1,44 @@
+@use 'brand';
+
+#ameliastay-admin,
+.amst-calendar-form-dialog,
+.amst-calendar-personal-settings-dialog,
+.amst-external-drawer,
+.amst-external-preview,
+.amst-calendar-change-modal,
+.amst-calendar-date-range-actions,
+// AmMessage toasts are mounted on body, outside the admin root.
+.am-message {
+  @include admin-font;
+}
+
+// Calendar dialog footers include the divider inside their 72px height.
+.amst-calendar-change-modal.am-dialog .el-dialog__footer,
+.amst-calendar-form-dialog.am-dialog .el-dialog__footer,
+.amst-calendar-personal-settings-dialog.am-dialog .el-dialog__footer {
+  border-top: 0;
+  box-shadow: inset 0 1px 0 var(--map-base-danube-stroke--2);
+}
+
+.amst-calendar-change-modal button,
+.amst-calendar-form-dialog button,
+.amst-calendar-personal-settings-dialog button,
+.amst-external-drawer button,
+.amst-calendar-date-range-actions button {
+  font-family: inherit;
+}
+
+// Calendar form alert headings reserve the same icon row as the design system.
+.amst-calendar-form-dialog .am-alert__content-header {
+  min-height: 22px;
+}
+
+// The DS border is included in the secondary button's horizontal padding.
+.amst-calendar-change-modal .el-dialog__footer .am-button-action__type__border {
+  padding-inline: 23px;
+}
+
+// WordPress disabled-radio styles must not reveal segmented controls' native inputs.
+#ameliastay-admin .am-segmented .el-segmented__item-input {
+  opacity: 0;
+}

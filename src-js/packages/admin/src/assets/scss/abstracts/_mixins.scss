@@ -1,0 +1,98 @@
+@use 'sass:selector';
+@use 'variables' as *;
+
+// Font of the admin app, also for its dialogs and drawers, which are mounted on body.
+@mixin admin-font {
+  font-family:
+    'Roboto',
+    'Noto Sans Arabic',
+    'Noto Sans Hebrew',
+    'Noto Sans Devanagari',
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Arial,
+    sans-serif;
+}
+
+// Transitions
+@mixin transition($property: all, $duration: 0.2s, $timing-function: ease, $delay: 0s) {
+  transition-property: $property;
+  transition-duration: $duration;
+  transition-timing-function: $timing-function;
+  transition-delay: $delay;
+}
+
+// RTL
+@mixin flipProperty($ltr-property, $rtl-property, $value) {
+  html:not([dir='rtl']) & {
+    #{$ltr-property}: $value;
+  }
+
+  [dir='rtl'] & {
+    #{$rtl-property}: $value;
+  }
+}
+
+@mixin rtl {
+  [dir='rtl'] & {
+    @content;
+  }
+}
+
+// Theme Dark
+@mixin dark() {
+  @at-root #{selector.nest(':root .am-theme-dark ', &)} {
+    @content;
+  }
+}
+
+// Media Mixins
+@mixin mobile-small-only {
+  @media (max-width: #{$mobileSmallStart}) {
+    @content;
+  }
+}
+
+@mixin mobile-only {
+  @media (max-width: #{$tabletStart - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet-only {
+  @media (min-width: $tabletStart) and (max-width: #{$desktopSmallStart - 1px}) {
+    @content;
+  }
+}
+
+@mixin tablet-and-up {
+  @media (min-width: $tabletStart) {
+    @content;
+  }
+}
+
+@mixin tablet-and-down {
+  @media (max-width: #{$desktopSmallStart - 1px}) {
+    @content;
+  }
+}
+
+@mixin desktop-small {
+  @media (min-width: $desktopSmallStart) and (max-width: #{$desktopLargeStart - 1px}) {
+    @content;
+  }
+}
+
+@mixin desktop-small-and-up {
+  @media (min-width: $desktopSmallStart) {
+    @content;
+  }
+}
+
+@mixin desktop-large {
+  @media (min-width: $desktopLargeStart) {
+    @content;
+  }
+}

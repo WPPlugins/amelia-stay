@@ -1,0 +1,33 @@
+{
+    "name": "melograno\/usage-tracker",
+    "description": "WordPress plugin usage telemetry for Melograno products",
+    "type": "library",
+    "license": "GPL-2.0-or-later",
+    "version": "1.6.0",
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "AmeliaStayVendor\\Melograno\\UsageTracker\\": "src\/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AmeliaStayVendor\\Melograno\\UsageTracker\\Tests\\": "tests\/"
+        }
+    },
+    "require-dev": {
+        "phpunit\/phpunit": "^9.6",
+        "brain\/monkey": "^2.6"
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "7.4"
+        }
+    }
+}

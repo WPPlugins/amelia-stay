@@ -1,0 +1,132 @@
+.amst-booking-block {
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+
+  &__identity {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    min-width: 0;
+  }
+
+  &__scope {
+    color: #475569;
+    font-size: 12px;
+    text-align: end;
+  }
+
+  &__preview {
+    padding: 16px;
+  }
+
+  &__setup {
+    padding: 16px;
+
+    .components-placeholder {
+      box-shadow: none;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+    }
+  }
+
+  &__setup-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 520px;
+  }
+
+  &__control {
+    margin-bottom: 16px;
+  }
+
+  &__checklist-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__checklist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__checklist-label {
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: #1e1e1e;
+  }
+
+  &__checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 10px 12px;
+    border: 1px solid #949494;
+    border-radius: 2px;
+    background: #ffffff;
+
+    &--disabled {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+  }
+
+  &__checklist-help {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #757575;
+  }
+
+  &__loading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: #475569;
+    font-size: 13px;
+  }
+
+  &__notice {
+    margin-bottom: 12px;
+
+    .components-notice {
+      margin: 0;
+    }
+
+    .components-external-link {
+      display: inline-block;
+      margin-top: 6px;
+    }
+  }
+
+  // Defensive guard inside the Block Editor canvas in case a theme omits `[hidden]` reset.
+  dialog:not([open]) {
+    display: none;
+  }
+}

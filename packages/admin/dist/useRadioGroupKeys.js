@@ -1,0 +1,1 @@
+var e={ArrowLeft:`previous`,ArrowUp:`previous`,ArrowRight:`next`,ArrowDown:`next`,Home:`first`,End:`last`},t=(t,n,r,i)=>({tabIndexOf:e=>{let t=r();return e===(t!==null&&n.includes(t)?t:n[0])?0:-1},onKeydown:(r,a)=>{let o=e[r.key];if(!o)return;r.preventDefault();let s=n.length,c={previous:(a-1+s)%s,next:(a+1)%s,first:0,last:s-1}[o];i(n[c]),t.value?.[c]?.focus()}});export{t};

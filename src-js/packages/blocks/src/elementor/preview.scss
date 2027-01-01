@@ -1,0 +1,47 @@
+@use './icon';
+
+.amst-booking-elementor {
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+
+  &__identity {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    min-width: 0;
+  }
+
+  &__scope {
+    color: #475569;
+    font-size: 12px;
+    text-align: end;
+  }
+
+  &__preview {
+    padding: 16px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  // Defensive guard inside the Elementor canvas in case a theme omits `[hidden]` reset.
+  dialog:not([open]) {
+    display: none;
+  }
+}

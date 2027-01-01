@@ -1,0 +1,860 @@
+@use './text' as *;
+
+// Results keep structure available when a theme opts out of the plugin's appearance.
+@mixin structure {
+  .amst-booking-form {
+    // Empty error contexts must not add a flex gap before the visible content.
+    .amst-book-notices:not(:has(> :not([hidden]))) {
+      display: none;
+    }
+
+    // Search summary and results groups.
+    .amst-step--search.is-results .amst-search {
+      margin-bottom: var(--amst-space-0);
+    }
+    .amst-search__nights.is-warning .amst-icon {
+      width: 14px;
+      height: 14px;
+    }
+    .amst-search-summary {
+      display: flex;
+      align-items: center;
+      gap: var(--amst-space-12);
+      min-height: 66px;
+      padding: var(--amst-space-10) var(--amst-space-12) var(--amst-space-10) var(--amst-space-14);
+    }
+    .amst-search-summary__text {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      flex-direction: column;
+      gap: var(--amst-space-0);
+    }
+    .amst-search-summary__dates,
+    .amst-search-summary__meta {
+      overflow-wrap: anywhere;
+    }
+    // Only a narrow form swaps the collapsed search for its summary. A wider form keeps the bar in
+    // the search layout (`search.scss`: grid, one row from 960), so no collapsed rule overrides it.
+    @container amst-form (width < 640px) {
+      .amst-search.is-collapsed {
+        display: none;
+      }
+    }
+    .amst-results,
+    .amst-results__list,
+    .amst-results__rows,
+    .amst-results__skeletons,
+    .amst-results__unavailable {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-16);
+      min-width: 0;
+    }
+    .amst-results__header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-12);
+    }
+    .amst-results__group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-4);
+      margin-top: var(--amst-space-8);
+    }
+    .amst-results__hidden {
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .amst-results__hidden > span {
+      flex-basis: calc(100% - 28px);
+      min-width: 0;
+    }
+    .amst-results__hidden > .amst-link {
+      margin-inline-start: var(--amst-space-28);
+    }
+
+    // Room cards: compact photo, details and price stack.
+    .amst-room-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
+      overflow: hidden;
+    }
+    .amst-room-card__photo {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      overflow: hidden;
+    }
+    .is-unavailable .amst-room-card__photo {
+      height: 150px;
+    }
+    .amst-room-card__photo > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .amst-room-card__placeholder {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+    }
+    .amst-room-card__body {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: var(--amst-space-12);
+      padding: var(--amst-space-16) var(--amst-space-16) var(--amst-space-12);
+    }
+    .amst-room-card__heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--amst-space-10);
+      min-width: 0;
+    }
+    .amst-room-card__title {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .amst-room-card__units,
+    .amst-room-card__unavailable {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--amst-space-6);
+      min-height: 26px;
+      max-width: 100%;
+      padding: var(--amst-space-4) var(--amst-space-10);
+      overflow-wrap: anywhere;
+    }
+    .amst-room-card:not(.is-unavailable) .amst-room-card__units {
+      position: absolute;
+      top: var(--amst-space-12);
+      inset-inline-start: var(--amst-space-12);
+    }
+    .amst-room-card__meta,
+    .amst-room-card__amenities {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--amst-space-16);
+      min-width: 0;
+    }
+    .amst-room-card__meta > span,
+    .amst-room-card__cancellation,
+    .amst-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--amst-space-6);
+    }
+    .amst-room-card__meta > span {
+      min-width: 0;
+    }
+    .amst-room-card:not(.is-unavailable) .amst-room-card__meta > span:first-child .amst-icon {
+      width: 16px;
+      height: 16px;
+      stroke-width: calc(16 / 12);
+    }
+    .amst-room-card__amenities {
+      gap: var(--amst-space-6);
+    }
+    .amst-tag {
+      min-height: 24px;
+      max-width: 100%;
+      padding: var(--amst-space-0) var(--amst-space-8);
+      overflow-wrap: anywhere;
+    }
+    .amst-room-card__amenities > .amst-tag:nth-of-type(n + 4),
+    .amst-room-card__view {
+      display: none;
+    }
+    .amst-room-card__price {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: var(--amst-space-12);
+      margin: var(--amst-space-0) var(--amst-space-16) var(--amst-space-16);
+      padding-top: var(--amst-space-12);
+    }
+    .amst-room-card__pricing {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: var(--amst-space-2);
+    }
+    .amst-room-card__total {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--amst-space-6);
+    }
+    .amst-room-card__subline,
+    .amst-room-card__reason {
+      overflow-wrap: anywhere;
+    }
+    .amst-room-card__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--amst-space-8);
+    }
+    .amst-room-card__actions > .amst-button {
+      flex: 1;
+      min-width: 0;
+    }
+    .is-unavailable .amst-room-card__heading {
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: var(--amst-space-12);
+    }
+
+    // Empty states: one reason, with a separate suggested search for minimum stay.
+    .amst-results-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--amst-space-12);
+      min-width: 0;
+      padding: var(--amst-space-24);
+    }
+    .amst-results-empty__icon {
+      display: grid;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+    }
+    .amst-results-empty__icon .amst-icon {
+      width: 20px;
+      height: 20px;
+      stroke-width: calc(20 / 12);
+    }
+    .amst-results-empty__body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-12);
+      min-width: 0;
+    }
+    .amst-results-empty__title,
+    .amst-results-empty__text {
+      overflow-wrap: anywhere;
+    }
+    .amst-results-empty__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--amst-space-8);
+      max-width: 100%;
+    }
+    .amst-results-empty__actions > .amst-button {
+      white-space: normal;
+    }
+    .amst-results-empty.is-min-stay {
+      gap: var(--amst-space-14);
+      padding: var(--amst-space-24) var(--amst-space-16);
+    }
+    .is-min-stay .amst-results-empty__icon {
+      width: 52px;
+      height: 52px;
+    }
+    .is-min-stay .amst-results-empty__icon .amst-icon {
+      width: 24px;
+      height: 24px;
+      stroke-width: 2;
+    }
+    .is-min-stay .amst-results-empty__body {
+      max-width: 520px;
+      gap: var(--amst-space-14);
+    }
+    .is-min-stay .amst-results-empty__actions {
+      width: 100%;
+      flex-direction: column;
+    }
+    .amst-results-empty.is-sold-out {
+      display: grid;
+      grid-template-columns: 18px minmax(0, 1fr);
+      gap: var(--amst-space-12);
+      padding: var(--amst-space-16);
+    }
+    .is-sold-out .amst-results-empty__icon {
+      width: 18px;
+      height: 21px;
+    }
+    .is-sold-out .amst-results-empty__icon .amst-icon {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.5;
+    }
+    .is-sold-out .amst-results-empty__actions {
+      grid-column: 2;
+    }
+
+    // Three skeleton cards share the real card's column geometry.
+    .amst-skeleton {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
+      overflow: hidden;
+    }
+    .amst-skeleton__photo {
+      width: 100%;
+      height: 170px;
+    }
+    .amst-skeleton__body,
+    .amst-skeleton__pricing {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: var(--amst-space-12);
+    }
+    .amst-skeleton__body {
+      padding: var(--amst-space-16) var(--amst-space-16) var(--amst-space-12);
+    }
+    .amst-skeleton__bar {
+      flex: none;
+      height: 14px;
+      max-width: 100%;
+    }
+    .amst-skeleton__bar--title {
+      width: 200px;
+      height: 20px;
+    }
+    .amst-skeleton__bar--meta {
+      width: 150px;
+    }
+    .amst-skeleton__bar--detail {
+      width: 280px;
+    }
+    .amst-skeleton__bar--amenities {
+      width: 220px;
+    }
+    .amst-skeleton__bar--tag {
+      display: none;
+      width: 180px;
+      height: 24px;
+    }
+    .amst-skeleton__price {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-12);
+      margin: var(--amst-space-0) var(--amst-space-16) var(--amst-space-16);
+      padding-top: var(--amst-space-12);
+    }
+    .amst-skeleton__bar--from {
+      width: 110px;
+    }
+    .amst-skeleton__bar--total {
+      width: 150px;
+      height: var(--amst-text-price-lg-line);
+    }
+    .amst-skeleton__bar--note {
+      display: none;
+      width: 90px;
+    }
+    .amst-skeleton__button {
+      flex: none;
+      width: 100%;
+      height: 44px;
+    }
+
+    // Medium: photo and details above a full-width price/action row.
+    @container amst-form (min-width: 640px) {
+      .amst-step--search.is-results .amst-search {
+        margin-bottom: var(--amst-space-16);
+      }
+      .amst-search-summary {
+        display: none;
+      }
+      .amst-results__header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: var(--amst-space-16);
+      }
+      .amst-results__group {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--amst-space-10);
+      }
+      .amst-results__hidden {
+        flex-wrap: nowrap;
+      }
+      .amst-results__hidden > span {
+        flex-basis: auto;
+      }
+      .amst-results__hidden > .amst-link {
+        margin-inline-start: var(--amst-space-0);
+      }
+      .amst-room-card {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: var(--amst-space-16) var(--amst-space-20);
+        padding: var(--amst-space-16);
+      }
+      .amst-room-card__photo,
+      .is-unavailable .amst-room-card__photo {
+        height: 100%;
+        min-height: 164px;
+      }
+      .amst-room-card__body {
+        padding: var(--amst-space-4) var(--amst-space-0);
+      }
+      .amst-room-card:not(.is-unavailable) .amst-room-card__meta > span:first-child .amst-icon {
+        width: 18px;
+        height: 18px;
+        stroke-width: 1.5;
+      }
+      .amst-room-card:not(.is-unavailable) .amst-room-card__units {
+        position: static;
+      }
+      .amst-room-card__amenities > .amst-tag:nth-of-type(n + 4),
+      .is-unavailable .amst-room-card__amenities {
+        display: inline-flex;
+      }
+      .amst-room-card__price {
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 1fr) 210px;
+        align-items: end;
+        margin: var(--amst-space-0);
+        padding-top: var(--amst-space-16);
+      }
+      .amst-room-card__details {
+        display: none;
+      }
+      .is-unavailable .amst-room-card__heading {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--amst-space-10);
+      }
+      .is-unavailable .amst-room-card__price {
+        padding-block: var(--amst-space-4);
+        display: flex;
+        align-items: stretch;
+      }
+      .amst-results-empty.is-min-stay {
+        align-items: center;
+        padding: var(--amst-space-56) var(--amst-space-32);
+      }
+      .is-min-stay .amst-results-empty__actions {
+        width: auto;
+        flex-direction: row;
+      }
+      .amst-results-empty.is-sold-out {
+        grid-template-columns: 20px minmax(0, 1fr);
+        padding: var(--amst-space-20) var(--amst-space-24);
+      }
+      .is-sold-out .amst-results-empty__icon {
+        width: 20px;
+      }
+      .is-sold-out .amst-results-empty__icon .amst-icon {
+        width: 20px;
+        height: 20px;
+        stroke-width: calc(20 / 12);
+      }
+      .amst-skeleton {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: var(--amst-space-16) var(--amst-space-20);
+        padding: var(--amst-space-16);
+      }
+      .amst-skeleton__photo {
+        height: 164px;
+      }
+      .amst-skeleton__body {
+        padding: var(--amst-space-4) var(--amst-space-0);
+      }
+      .amst-skeleton__pricing {
+        gap: var(--amst-space-8);
+      }
+      .amst-skeleton__bar--title {
+        width: 220px;
+      }
+      .amst-skeleton__bar--meta {
+        width: 160px;
+      }
+      .amst-skeleton__bar--detail {
+        width: 300px;
+      }
+      .amst-skeleton__bar--amenities {
+        width: 240px;
+      }
+      .amst-skeleton__bar--tag {
+        display: block;
+      }
+      .amst-skeleton__price {
+        padding-top: var(--amst-space-16);
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin: var(--amst-space-0);
+      }
+      .amst-skeleton__button {
+        width: 180px;
+      }
+    }
+
+    // Medium text row keeps the link's full hit area without adding layout height.
+    @container amst-form (640px <= width < 960px) {
+      .amst-room-card__body > .amst-room-card__view {
+        display: inline-flex;
+        align-self: flex-start;
+        margin-block: calc((var(--amst-text-label-md-line) - var(--amst-button-height-sm)) / 2);
+      }
+    }
+
+    // Wide: fixed photo and price columns surround flexible room details.
+    @container amst-form (min-width: 960px) {
+      .amst-results__header {
+        width: calc(100% - var(--amst-space-2));
+        min-height: 26px;
+      }
+      .amst-room-card {
+        grid-template-columns: 280px minmax(0, 1fr) 210px;
+        gap: var(--amst-space-20);
+      }
+      .amst-room-card__photo,
+      .is-unavailable .amst-room-card__photo {
+        height: 200px;
+        min-height: 0;
+      }
+      .amst-room-card__body {
+        min-height: 200px;
+        padding-block: var(--amst-space-4);
+      }
+      .amst-room-card__cancellation {
+        display: inline-flex;
+      }
+      .amst-room-card__body > .amst-room-card__view {
+        display: inline-flex;
+        align-self: flex-start;
+        margin-top: auto;
+      }
+      .amst-room-card__price {
+        display: flex;
+        grid-column: auto;
+        min-height: 200px;
+        justify-content: space-between;
+        padding-block: var(--amst-space-4);
+      }
+      .amst-room-card__pricing {
+        align-items: flex-end;
+      }
+      .amst-room-card__actions {
+        width: 100%;
+      }
+      .amst-room-card__total {
+        justify-content: flex-end;
+      }
+      .amst-room-card.is-unavailable {
+        grid-template-columns: 280px minmax(0, 1fr) 330px;
+      }
+      .amst-skeleton {
+        grid-template-columns: 280px minmax(0, 1fr) 210px;
+        gap: var(--amst-space-20);
+      }
+      .amst-skeleton__photo {
+        height: 200px;
+      }
+      .amst-skeleton__bar--title {
+        width: 240px;
+      }
+      .amst-skeleton__bar--meta {
+        width: 180px;
+      }
+      .amst-skeleton__bar--detail {
+        width: 320px;
+      }
+      .amst-skeleton__bar--amenities {
+        width: 280px;
+      }
+      .amst-skeleton__bar--tag {
+        width: 200px;
+      }
+      .amst-skeleton__price {
+        grid-column: auto;
+        flex-direction: column;
+        align-items: flex-end;
+        padding-block: var(--amst-space-4);
+      }
+      .amst-skeleton__pricing {
+        gap: var(--amst-space-12);
+        align-items: flex-end;
+      }
+      .amst-skeleton__bar--note {
+        display: block;
+      }
+      .amst-skeleton__button {
+        width: 210px;
+      }
+    }
+  }
+}
+
+@mixin reset-copy {
+  margin: var(--amst-space-0);
+  padding: var(--amst-space-0);
+  font-family: var(--amst-font-family);
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+@mixin theme {
+  .amst-booking-form {
+    // Theme element selectors must not change the results typography.
+    .amst-results__title,
+    .amst-results__subtitle,
+    .amst-results__group > h3,
+    .amst-results__group > p,
+    .amst-results__rooms-at,
+    .amst-room-card__title,
+    .amst-room-card__reason,
+    .amst-room-card__subline,
+    .amst-room-card__cancellation,
+    .amst-results-empty__title,
+    .amst-results-empty__text {
+      @include reset-copy;
+    }
+    .amst-results__title,
+    .amst-room-card__title,
+    .amst-results-empty__title {
+      @include amst-text(heading-md);
+      color: var(--amst-color-text-primary);
+    }
+    .amst-results__subtitle {
+      @include amst-text(body-md);
+      color: var(--amst-color-text-muted);
+    }
+    .amst-results__group > h3,
+    .amst-results__rooms-at {
+      @include amst-text(heading-sm);
+      color: var(--amst-color-text-secondary);
+    }
+    .amst-results__rooms-at {
+      margin-top: var(--amst-space-8);
+    }
+    .amst-results__group > p {
+      @include amst-text(body-sm);
+      color: var(--amst-color-text-muted);
+    }
+    .amst-step--search.is-results .amst-search,
+    .amst-search-summary {
+      box-shadow: var(--amst-shadow-sm);
+    }
+    .amst-search-summary {
+      background: var(--amst-color-bg-surface);
+      border: 1px solid var(--amst-color-border-subtle);
+      border-radius: var(--amst-radius-lg);
+    }
+    .amst-search-summary > .amst-icon,
+    .amst-search-summary > .amst-button .amst-icon {
+      color: var(--amst-color-icon-default);
+    }
+    .amst-search-summary__dates {
+      @include amst-text(strong-md);
+    }
+    .amst-search-summary__meta {
+      @include amst-text(body-sm);
+      color: var(--amst-color-text-muted);
+    }
+    .amst-notice--outline {
+      color: var(--amst-color-text-secondary);
+      background: var(--amst-color-transparent);
+      border: 1px dashed var(--amst-color-border-default);
+    }
+    .amst-notice--outline .amst-link {
+      color: var(--amst-color-text-primary);
+    }
+    .amst-notice--outline > .amst-icon {
+      color: var(--amst-color-icon-default);
+    }
+
+    // Room cards and metadata.
+    .amst-room-card,
+    .amst-results-empty,
+    .amst-skeleton {
+      background: var(--amst-color-bg-surface);
+      border: 1px solid var(--amst-color-border-subtle);
+      border-radius: var(--amst-radius-lg);
+    }
+    .amst-room-card {
+      box-shadow: var(--amst-shadow-sm);
+    }
+    .amst-room-card__photo {
+      border-radius: var(--amst-radius-lg) var(--amst-radius-lg) var(--amst-radius-none)
+        var(--amst-radius-none);
+    }
+    .amst-room-card__photo > img {
+      border: 0;
+      border-radius: var(--amst-radius-none);
+      box-shadow: none;
+    }
+    .amst-room-card__placeholder {
+      color: var(--amst-color-icon-default);
+      background: var(--amst-color-placeholder-green);
+    }
+    .amst-room-card__placeholder[data-tone='purple'] {
+      background: var(--amst-color-placeholder-purple);
+    }
+    .amst-room-card__placeholder[data-tone='blue'] {
+      background: var(--amst-color-placeholder-blue);
+    }
+    .amst-room-card__units,
+    .amst-room-card__unavailable {
+      @include amst-text(label-sm);
+      color: var(--amst-color-text-secondary);
+      background: var(--amst-color-bg-subtle);
+      border-radius: var(--amst-radius-sm);
+    }
+    .is-last-unit .amst-room-card__units,
+    .amst-room-card__unavailable {
+      color: var(--amst-color-warning-default);
+      background: var(--amst-color-warning-bg);
+    }
+    .amst-room-card__meta {
+      @include amst-text(body-sm);
+      color: var(--amst-color-text-secondary);
+    }
+    .amst-room-card__meta .amst-icon {
+      color: var(--amst-color-icon-default);
+    }
+    .amst-tag {
+      @include amst-text(body-sm);
+      color: var(--amst-color-text-secondary);
+      background: var(--amst-color-bg-subtle);
+      border: 1px solid var(--amst-color-border-muted);
+      border-radius: var(--amst-radius-sm);
+    }
+    .amst-room-card__cancellation {
+      @include amst-text(body-sm);
+      color: var(--amst-color-success-default);
+    }
+    .amst-room-card__price,
+    .amst-skeleton__price {
+      border-top: 1px solid var(--amst-color-border-muted);
+    }
+    .amst-room-card__total {
+      @include amst-text(price-lg);
+      color: var(--amst-color-text-primary);
+    }
+    .amst-room-card__total > span {
+      @include amst-text(label-md);
+      color: var(--amst-color-text-secondary);
+    }
+    .amst-room-card__from,
+    .amst-room-card__subline {
+      @include amst-text(body-sm);
+      color: var(--amst-color-text-muted);
+    }
+    .amst-room-card__reason {
+      @include amst-text(body-sm);
+      color: var(--amst-color-text-secondary);
+    }
+    .amst-room-card.is-unavailable {
+      background: var(--amst-color-bg-subtle);
+    }
+    .is-unavailable .amst-room-card__photo {
+      opacity: 0.55;
+    }
+    .is-unavailable .amst-room-card__title {
+      color: var(--amst-color-text-secondary);
+    }
+
+    // Empty-state cards and the minimum-stay badge on the search card.
+    .amst-results-empty__icon {
+      color: var(--amst-color-warning-default);
+      background: var(--amst-color-warning-bg);
+      border-radius: var(--amst-radius-pill);
+    }
+    .amst-results-empty__text {
+      @include amst-text(body-md-long);
+      color: var(--amst-color-text-secondary);
+    }
+    .amst-results-empty.is-min-stay,
+    .amst-results-empty.is-reason {
+      box-shadow: var(--amst-shadow-sm);
+    }
+    .amst-results-empty.is-sold-out {
+      color: var(--amst-color-warning-default);
+      background: var(--amst-color-warning-bg);
+      border-color: var(--amst-color-transparent);
+    }
+    .is-sold-out .amst-results-empty__title {
+      @include amst-text(heading-sm);
+      color: inherit;
+    }
+    .is-sold-out .amst-results-empty__text {
+      color: inherit;
+    }
+    .amst-search__nights.is-warning {
+      color: var(--amst-color-warning-default);
+      background: var(--amst-color-warning-bg);
+      border-radius: var(--amst-radius-sm);
+    }
+    .amst-search__nights.is-warning .amst-icon {
+      color: inherit;
+    }
+
+    // Pulse only decorative skeleton blocks, never their accessible container.
+    .amst-skeleton__photo,
+    .amst-skeleton__bar,
+    .amst-skeleton__button {
+      background: var(--amst-color-bg-muted);
+      border-radius: var(--amst-radius-xs);
+      animation: amst-results-pulse 1.6s ease-in-out infinite;
+    }
+    .amst-skeleton__photo {
+      border-radius: var(--amst-radius-lg) var(--amst-radius-lg) var(--amst-radius-none)
+        var(--amst-radius-none);
+    }
+    .amst-skeleton__button {
+      border-radius: var(--amst-radius-md);
+    }
+
+    @container amst-form (min-width: 640px) {
+      .is-unavailable .amst-room-card__price {
+        border-top: 0;
+      }
+      .amst-room-card__meta {
+        @include amst-text(body-md);
+      }
+      .amst-room-card__photo,
+      .amst-skeleton__photo {
+        border-radius: var(--amst-radius-md);
+      }
+      .amst-results-empty.is-min-stay {
+        text-align: center;
+      }
+      .is-min-stay .amst-results-empty__title {
+        @include amst-text(heading-lg);
+      }
+    }
+    @container amst-form (min-width: 960px) {
+      .amst-room-card__price,
+      .amst-skeleton__price {
+        border-top: 0;
+      }
+      .amst-room-card__pricing {
+        text-align: end;
+      }
+    }
+  }
+
+  @keyframes amst-results-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .amst-booking-form .amst-skeleton__photo,
+    .amst-booking-form .amst-skeleton__bar,
+    .amst-booking-form .amst-skeleton__button {
+      animation: none;
+    }
+  }
+}

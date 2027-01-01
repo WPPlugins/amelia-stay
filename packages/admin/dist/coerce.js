@@ -1,0 +1,1 @@
+import{r as e,x as t}from"./schemas.js?ver=myd4jtb7";function n(n){return t(e,n)}export{n as t};

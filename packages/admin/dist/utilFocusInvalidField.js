@@ -1,0 +1,1 @@
+var e=e=>{let t=e?.querySelector(`.is-error`);t?.scrollIntoView({block:`center`,behavior:`smooth`});let n=t?.querySelector(`input:not([type="hidden"]), textarea`)??t?.querySelector(`button, [tabindex]:not([tabindex="-1"])`)??(t?.hasAttribute(`tabindex`)?t:null);return n?.focus({preventScroll:!0}),!!n};export{e as t};

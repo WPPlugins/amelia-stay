@@ -1,0 +1,20 @@
+{
+  "name": "@ameliastay/booking",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@ameliastay/shared": "workspace:*",
+    "libphonenumber-js": "^1.13.15"
+  },
+  "devDependencies": {
+    "@square/web-payments-sdk-types": "^1.87.2",
+    "@wordpress/interactivity": "^8.1.0",
+    "lucide-static": "1.77.0",
+    "sass": "^1.105.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.4"
+  }
+}

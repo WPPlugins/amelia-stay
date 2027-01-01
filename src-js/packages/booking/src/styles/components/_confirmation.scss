@@ -1,0 +1,368 @@
+@use '../text' as *;
+
+@mixin structure {
+  .amst-booking-form {
+    // Card and header
+    .amst-confirmation {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-16);
+      width: 100%;
+      min-width: 0;
+      margin-inline: auto;
+      padding: var(--amst-space-16);
+    }
+    .amst-confirmation__header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--amst-space-12);
+      min-width: 0;
+    }
+    .amst-confirmation__status {
+      display: grid;
+      flex: none;
+      width: calc(var(--amst-space-40) + var(--amst-space-16));
+      height: calc(var(--amst-space-40) + var(--amst-space-16));
+      place-items: center;
+    }
+    .amst-confirmation__spinner {
+      width: var(--amst-space-24);
+      height: var(--amst-space-24);
+    }
+    .amst-confirmation[data-kind='loading'] .amst-confirmation__header {
+      align-items: center;
+      text-align: center;
+    }
+    .amst-confirmation__reference {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--amst-space-10);
+      max-width: 100%;
+      padding: var(--amst-space-8) var(--amst-space-8) var(--amst-space-8) var(--amst-space-14);
+    }
+    .amst-confirmation__reference-value {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: var(--amst-space-10);
+      white-space: nowrap;
+    }
+    .amst-confirmation__reference-number {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .amst-confirmation__copy {
+      display: grid;
+      flex: none;
+      width: var(--amst-space-32);
+      height: var(--amst-space-32);
+      place-items: center;
+    }
+
+    // Summary and bank details
+    .amst-confirmation__bank,
+    .amst-confirmation__bank-box,
+    .amst-confirmation__bank-rows,
+    .amst-confirmation__summary,
+    .amst-confirmation__rows,
+    .amst-confirmation__policy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .amst-confirmation__policy {
+      gap: var(--amst-space-12);
+    }
+    .amst-confirmation__bank,
+    .amst-confirmation__summary {
+      gap: var(--amst-space-16);
+      padding-top: var(--amst-space-24);
+    }
+    .amst-confirmation[data-kind='failed'] .amst-confirmation__summary {
+      padding-top: var(--amst-space-20);
+    }
+    .amst-confirmation__bank-missing {
+      margin-top: var(--amst-space-24);
+    }
+    .amst-confirmation__bank-box {
+      gap: var(--amst-space-8);
+      padding: var(--amst-space-12) var(--amst-space-14);
+    }
+    .amst-confirmation__bank-rows {
+      gap: var(--amst-space-8);
+    }
+    .amst-confirmation__row,
+    .amst-confirmation__bank-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--amst-space-16);
+      min-width: 0;
+    }
+    .amst-confirmation__row {
+      padding: var(--amst-space-10) 0;
+    }
+    .amst-confirmation__row:has(.amst-confirmation__badge) {
+      align-items: center;
+    }
+    .amst-confirmation__bank-row {
+      gap: var(--amst-space-12);
+    }
+    .amst-confirmation dt {
+      flex: 0 0 auto;
+      max-width: 42%;
+      min-width: 0;
+    }
+    .amst-confirmation dd {
+      flex: 1 1 0;
+      min-width: 0;
+      text-align: end;
+    }
+    .amst-confirmation .amst-icon {
+      flex: none;
+    }
+    .amst-confirmation__badge {
+      max-width: 100%;
+      height: auto;
+      min-height: 26px;
+      padding-block: var(--amst-space-4);
+      text-align: start;
+    }
+    .amst-confirmation__policy-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-2);
+    }
+    .amst-confirmation__bank-instructions,
+    .amst-confirmation__policy-text,
+    .amst-confirmation__policy-group p {
+      white-space: pre-line;
+    }
+
+    // Recovery and next actions
+    .amst-confirmation__actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-10);
+    }
+    .amst-confirmation__next {
+      gap: var(--amst-space-8);
+    }
+    .amst-confirmation__actions:not(:has(> button:not([hidden]))) {
+      display: none;
+    }
+    .amst-confirmation__actions > .amst-button {
+      width: 100%;
+      max-width: 100%;
+      padding-block: var(--amst-space-8);
+    }
+    .amst-confirmation__error {
+      flex-wrap: wrap;
+    }
+    .amst-confirmation__error > span {
+      min-width: 0;
+    }
+    .amst-confirmation__error > .amst-link {
+      margin-inline-start: auto;
+    }
+
+    // Medium and wide
+    @container amst-form (min-width: 640px) {
+      .amst-confirmation {
+        padding: var(--amst-space-40);
+      }
+      .amst-confirmation__header {
+        align-items: center;
+        text-align: center;
+      }
+      .amst-confirmation__actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: center;
+      }
+      .amst-confirmation__next {
+        align-items: center;
+        justify-content: flex-start;
+      }
+      .amst-confirmation:is([data-kind='notCompleted'], [data-kind='notFound'])
+        .amst-confirmation__next {
+        justify-content: center;
+      }
+      .amst-confirmation__actions > .amst-button {
+        width: auto;
+      }
+    }
+    @container amst-form (min-width: 960px) {
+      .amst-confirmation {
+        max-width: 720px;
+      }
+    }
+  }
+}
+
+@mixin plain-text {
+  margin: 0;
+  padding: 0;
+  font-family: var(--amst-font-family);
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+@mixin theme {
+  .amst-booking-form {
+    // Theme resets and typography
+    .amst-confirmation__title,
+    .amst-confirmation__subtitle,
+    .amst-confirmation__section-title,
+    .amst-confirmation__policy-label,
+    .amst-confirmation__policy-text,
+    .amst-confirmation__policy-group p,
+    .amst-confirmation__bank-instructions,
+    .amst-confirmation__rows,
+    .amst-confirmation__bank-rows,
+    .amst-confirmation dt,
+    .amst-confirmation dd {
+      @include plain-text;
+    }
+    .amst-confirmation {
+      color: var(--amst-color-text-primary);
+      background: var(--amst-color-bg-surface);
+      border: 1px solid var(--amst-color-border-subtle);
+      border-radius: var(--amst-radius-lg);
+      box-shadow: var(--amst-shadow-sm);
+    }
+    .amst-confirmation__title {
+      @include amst-text(heading-lg);
+    }
+    .amst-confirmation__subtitle {
+      @include amst-text(body-lg-long);
+      color: var(--amst-color-text-secondary);
+    }
+    .amst-confirmation__section-title {
+      @include amst-text(heading-sm);
+    }
+    .amst-confirmation__title,
+    .amst-confirmation__subtitle,
+    .amst-confirmation__section-title,
+    .amst-confirmation p,
+    .amst-confirmation dt,
+    .amst-confirmation dd,
+    .amst-confirmation .amst-notice > span {
+      overflow-wrap: anywhere;
+    }
+
+    // Header and reference
+    .amst-confirmation__status {
+      border-radius: var(--amst-radius-pill);
+    }
+    .amst-confirmation__spinner {
+      color: var(--amst-color-text-muted);
+      border: var(--amst-space-2) solid currentColor;
+      border-right-color: transparent;
+      border-radius: var(--amst-radius-pill);
+      animation: amst-spin 0.8s linear infinite;
+    }
+    .amst-confirmation[data-kind='loading'] .amst-confirmation__title {
+      @include amst-text(body-md);
+      color: var(--amst-color-text-muted);
+    }
+    .amst-confirmation__reference,
+    .amst-confirmation__bank-box {
+      background: var(--amst-color-bg-subtle);
+      border-radius: var(--amst-radius-md);
+    }
+    .amst-confirmation__reference {
+      border: 1px solid var(--amst-color-border-subtle);
+    }
+    .amst-confirmation__reference-label {
+      @include amst-text(body-md);
+      color: var(--amst-color-text-muted);
+    }
+    .amst-confirmation__reference-number {
+      @include amst-text(strong-lg);
+    }
+    button.amst-confirmation__copy {
+      @include plain-text;
+      appearance: none;
+      color: var(--amst-color-icon-strong);
+      background: transparent;
+      border: 0;
+      border-radius: var(--amst-radius-sm);
+      box-shadow: none;
+      cursor: pointer;
+      &:hover {
+        background: var(--amst-color-bg-hover);
+      }
+      &:focus-visible {
+        outline: var(--amst-space-2) solid var(--amst-color-border-strong);
+        outline-offset: var(--amst-space-2);
+        box-shadow: var(--amst-focus-ring);
+      }
+    }
+
+    // Summary and bank details
+    .amst-confirmation__row {
+      border-bottom: 1px solid var(--amst-color-border-muted);
+      &:not(:has(~ .amst-confirmation__row:not([hidden]))) {
+        border-bottom: 0;
+      }
+    }
+    .amst-confirmation dt {
+      @include amst-text(body-md);
+      color: var(--amst-color-text-muted);
+    }
+    .amst-confirmation dd {
+      @include amst-text(label-md);
+      color: var(--amst-color-text-primary);
+    }
+    .amst-confirmation__row.is-strong dd,
+    .amst-confirmation__bank-row.is-strong dd,
+    .amst-confirmation__policy-label {
+      @include amst-text(strong-md);
+      color: var(--amst-color-text-primary);
+    }
+    .amst-confirmation__bank-row dd,
+    .amst-confirmation__bank-instructions,
+    .amst-confirmation__policy-text,
+    .amst-confirmation__policy-group p {
+      @include amst-text(body-md);
+      color: var(--amst-color-text-secondary);
+    }
+    .amst-confirmation__bank-row.is-strong dt {
+      color: var(--amst-color-text-secondary);
+    }
+    .amst-confirmation__bank-row.is-strong dd {
+      @include amst-text(strong-md);
+    }
+    .amst-confirmation .amst-notice--subtle,
+    .amst-confirmation__badge[data-tone='neutral'] {
+      color: var(--amst-color-text-secondary);
+      background: var(--amst-color-bg-subtle);
+    }
+    @each $tone in success, warning, danger {
+      .amst-confirmation__status[data-tone='#{$tone}'],
+      .amst-confirmation__badge[data-tone='#{$tone}'] {
+        color: var(--amst-color-#{$tone}-default);
+        background: var(--amst-color-#{$tone}-bg);
+      }
+    }
+
+    // Larger headings and reduced motion
+    @container amst-form (min-width: 640px) {
+      .amst-confirmation__title {
+        @include amst-text(heading-xl);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .amst-confirmation__spinner {
+        animation: none;
+      }
+    }
+  }
+}

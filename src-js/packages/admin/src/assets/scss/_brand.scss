@@ -1,0 +1,58 @@
+@use 'sass:color';
+@use 'sass:map';
+
+// Amelia Stay brand palette (Plum). amelia-booking-ui reads every primary color
+// through --theme-main-brand-*, so redefining those tokens rebrands the whole admin.
+
+// Light theme: the brand color with the design system's shade and tint ladder
+// (80/60/40/20 % shades; 80/60/37/7 % tints). Step -3 is lighter than the usual
+// 40 % so muted text on it is no harder to read than on the library default.
+$brand-light: (
+  4: #160915,
+  3: #2c122b,
+  2: #411c40,
+  1: #561f55,
+  0: #6d2e6b,
+  -1: #8a5889,
+  -2: #a782a6,
+  -3: #c9b2c8,
+  -4: #f5eaf4,
+);
+
+// Dark theme: #6d2e6b has a 1.9:1 contrast on the dark ground, so the scale is
+// lighter and inverted, like the library's own dark brand. Every step has the
+// luminance of the library step it replaces, so dark-theme contrast is unchanged.
+$brand-dark: (
+  4: #f7f0f6,
+  3: #e5cde2,
+  2: #d3abcf,
+  1: #c08bbd,
+  0: #ae6cab,
+  -1: #935590,
+  -2: #784276,
+  -3: #60325e,
+  -4: #482347,
+);
+
+$brand-alpha-steps: 90, 80, 70, 60, 50, 40, 30, 20, 10, 5;
+
+@mixin brand-tokens($scale) {
+  @each $step, $value in $scale {
+    --theme-main-brand-#{$step}: #{$value};
+  }
+
+  @each $alpha in $brand-alpha-steps {
+    --theme-main-brand-o#{$alpha}: #{color.change(map.get($scale, 0), $alpha: $alpha * 0.01)};
+  }
+}
+
+// `html` raises the specificity above the library's `:root` rules, so the
+// override does not depend on the order of the stylesheets. The tokens stay on
+// the document root because dialogs, drawers and popovers are teleported to `body`.
+html:root {
+  @include brand-tokens($brand-light);
+}
+
+html:root .am-theme-dark {
+  @include brand-tokens($brand-dark);
+}

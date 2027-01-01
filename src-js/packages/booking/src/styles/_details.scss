@@ -1,0 +1,864 @@
+@use './text' as *;
+
+// Details layout remains usable with the optional theme stylesheet disabled.
+@mixin structure {
+  .amst-booking-form {
+    // Step and cards
+    .amst-details,
+    .amst-details__main {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: var(--amst-space-24);
+    }
+    .amst-details {
+      padding: var(--amst-space-24) var(--amst-space-20) var(--amst-summary-bar-height);
+    }
+    .amst-details__book-notice {
+      display: contents;
+    }
+    .amst-details__layout {
+      display: grid;
+      min-width: 0;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--amst-space-24);
+    }
+    .amst-details__summary {
+      display: none;
+      min-width: 0;
+    }
+    .amst-details-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: var(--amst-space-16);
+      padding: var(--amst-space-16);
+    }
+    .amst-details-card__intro {
+      padding-top: var(--amst-space-4);
+    }
+    .amst-details__fields {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--amst-space-16);
+    }
+    .amst-details__check-in {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--amst-space-10);
+    }
+    .amst-details__actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-10);
+    }
+    .amst-details__note {
+      text-align: center;
+    }
+
+    // Full-width recovery notices keep long translated copy inside the form.
+    .amst-details__notice {
+      min-width: 0;
+      > span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      > .amst-icon {
+        flex: none;
+      }
+    }
+
+    // Fields
+    .amst-field {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: var(--amst-space-6);
+    }
+    .amst-field__label {
+      display: flex;
+      align-items: baseline;
+      gap: var(--amst-space-2);
+    }
+    .amst-field__input {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      height: var(--amst-input-height);
+      min-height: 0;
+      padding: 0 var(--amst-space-14);
+    }
+    .amst-field__select {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+
+      select {
+        appearance: none;
+        padding-inline-end: var(--amst-space-40);
+      }
+      .amst-icon {
+        position: absolute;
+        margin-inline-end: calc(var(--amst-space-14) + 1px);
+        pointer-events: none;
+      }
+    }
+    .amst-field__input--textarea {
+      height: 88px;
+      min-height: 88px;
+      padding: var(--amst-space-12) var(--amst-space-14);
+      resize: vertical;
+    }
+    .amst-phone__row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--amst-space-8);
+    }
+    .amst-phone__country {
+      position: relative;
+      display: flex;
+      flex: 0 0 112px;
+      align-items: center;
+      gap: var(--amst-space-4);
+      width: 112px;
+      height: var(--amst-input-height);
+      padding: 0 var(--amst-space-12);
+    }
+    .amst-phone__select {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .amst-phone__chevron {
+      flex: none;
+      margin-inline-start: auto;
+    }
+    .amst-phone__number {
+      flex: 1;
+    }
+
+    // Stepper
+    .amst-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--amst-space-10);
+      width: 100%;
+    }
+    .amst-stepper__step {
+      display: flex;
+      flex: none;
+      min-width: 0;
+      align-items: center;
+      gap: var(--amst-space-8);
+    }
+    .amst-stepper__step.is-current {
+      min-width: min-content;
+    }
+    .amst-stepper__dot {
+      display: grid;
+      flex: none;
+      width: 26px;
+      height: 26px;
+      place-items: center;
+    }
+    .amst-stepper__label {
+      white-space: nowrap;
+    }
+    .amst-stepper__step:not(.is-current) .amst-stepper__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .amst-stepper__line {
+      display: block;
+      flex: 1 1 0;
+      width: auto;
+      min-width: var(--amst-space-16);
+      height: 1px;
+    }
+
+    // Summary content shared by the block, sidebar and sheet
+    .amst-summary {
+      min-width: 0;
+      padding: var(--amst-space-24);
+    }
+    .amst-summary__header,
+    .amst-summary__rate,
+    .amst-summary__row,
+    .amst-summary__total {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--amst-space-12);
+      min-width: 0;
+    }
+    .amst-summary__header {
+      align-items: center;
+    }
+    .amst-summary__room {
+      display: flex;
+      align-items: center;
+      gap: var(--amst-space-12);
+      padding-top: var(--amst-space-16);
+    }
+    .amst-summary__photo,
+    .amst-summary__placeholder {
+      display: grid;
+      flex: none;
+      width: 56px;
+      height: 44px;
+      place-items: center;
+      overflow: hidden;
+      object-fit: cover;
+    }
+    .amst-summary__photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .amst-summary__room-text {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+    }
+    // Rate name and Change rate share the first row; the cancellation line spans the full width.
+    .amst-summary__rate {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0 var(--amst-space-12);
+      margin-top: var(--amst-space-12);
+      padding: var(--amst-space-10) var(--amst-space-12);
+    }
+    .amst-summary__rate > div {
+      display: contents;
+    }
+    .amst-summary__rate-name {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .amst-summary__rate .amst-link {
+      grid-column: 2;
+      grid-row: 1;
+      // Keeps the 44px hit area without growing the row past the rate name.
+      margin-block: calc(var(--amst-space-12) * -1);
+    }
+    .amst-summary__cancellation {
+      grid-column: 1 / -1;
+    }
+    .amst-summary .amst-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--amst-space-4);
+    }
+    .amst-summary__stay,
+    .amst-summary__prices {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-8);
+      margin-top: var(--amst-space-16);
+      padding-top: var(--amst-space-16);
+    }
+    .amst-summary__row dd,
+    .amst-summary__total dd,
+    .amst-summary__total > strong {
+      flex: none;
+      white-space: nowrap;
+      overflow-wrap: normal;
+      text-align: end;
+    }
+    .amst-summary__time {
+      display: block;
+    }
+    .amst-summary__pay-split {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-4);
+      padding: var(--amst-space-10) var(--amst-space-12);
+    }
+
+    // Compact bar stays inside the details step.
+    .amst-summary-bar {
+      position: sticky;
+      z-index: 2;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--amst-space-12);
+      margin: 0 calc(-1 * var(--amst-space-20)) calc(-1 * var(--amst-summary-bar-height));
+      padding: var(--amst-space-12) var(--amst-space-16) var(--amst-space-20);
+    }
+    .amst-summary-bar__content {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: var(--amst-space-0);
+    }
+    .amst-summary-bar__details {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      gap: var(--amst-space-6);
+      height: var(--amst-button-height-sm);
+      padding: 0 var(--amst-space-12);
+    }
+
+    // Summary is a centred dialog on a wide viewport, including a narrow embedded form.
+    .amst-dialog--summary {
+      position: fixed;
+      inset: 0;
+      width: min(480px, calc(100vw - 48px));
+      max-width: none;
+      max-height: 85dvh;
+      margin: auto;
+      padding: 0;
+      overflow: hidden;
+    }
+    .amst-dialog--summary[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    .amst-summary-sheet__header {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--amst-space-12);
+      padding: var(--amst-space-8) var(--amst-space-8) var(--amst-space-8) var(--amst-space-16);
+    }
+    .amst-summary-sheet__close {
+      display: grid;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      padding: 0;
+    }
+    .amst-summary-sheet__body {
+      min-height: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    .amst-summary-sheet__body .amst-summary {
+      padding: var(--amst-space-8) var(--amst-space-20) var(--amst-space-24);
+    }
+
+    // Payment presentation retains its existing state and gateway mounts.
+    .amst-details .amst-payment {
+      gap: var(--amst-space-14);
+      padding: var(--amst-space-16);
+    }
+    .amst-payment__method-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .amst-payment__method-body {
+      gap: var(--amst-space-10);
+      margin-top: var(--amst-space-14);
+    }
+    .amst-payment--single .amst-payment__method-body {
+      margin-top: 0;
+      padding-left: 0;
+    }
+    .amst-payment--single .amst-payment__methods .amst-payment__method-header {
+      display: none;
+    }
+    .amst-payment__secure,
+    .amst-payment__note {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--amst-space-6);
+    }
+
+    // Medium: summary first, then two-column field rows.
+    @container amst-form (min-width: 640px) {
+      .amst-details {
+        padding: 0;
+      }
+      .amst-details__summary {
+        display: block;
+      }
+      .amst-details-card,
+      .amst-details .amst-payment {
+        padding: var(--amst-space-24);
+      }
+      .amst-details__fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .amst-stepper {
+        justify-content: flex-start;
+      }
+      .amst-stepper__step:not(.is-current) .amst-stepper__label {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+        clip-path: none;
+      }
+      .amst-stepper__line {
+        flex: none;
+        width: calc(var(--amst-space-40) * 2);
+      }
+      .amst-summary-bar {
+        display: none;
+      }
+    }
+
+    // Wide: main content and a 368px summary sidebar.
+    @container amst-form (min-width: 960px) {
+      .amst-details__layout {
+        width: calc(100% - var(--amst-space-2));
+        grid-template-columns: minmax(0, 1fr) 368px;
+        align-items: start;
+        gap: var(--amst-space-32);
+      }
+      .amst-details__main {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      .amst-details__summary {
+        position: sticky;
+        top: var(--amst-space-24);
+        grid-column: 2;
+        grid-row: 1;
+      }
+    }
+
+    // Only viewport-sized overlays use a viewport media query.
+    @media (max-width: 639px) {
+      .amst-dialog--summary {
+        inset: auto 0 0;
+        width: 100%;
+        margin: 0;
+      }
+    }
+  }
+}
+
+@mixin plain-text {
+  margin: 0;
+  padding: 0;
+  font-family: var(--amst-font-family);
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+@mixin theme {
+  .amst-booking-form {
+    // Theme resets
+    .amst-details__title,
+    .amst-details-card__title,
+    .amst-details-card__intro,
+    .amst-details__note,
+    .amst-details__check-in,
+    .amst-summary-bar__subline,
+    .amst-field__label,
+    .amst-field__helper,
+    .amst-field__error,
+    .amst-stepper,
+    .amst-stepper__step,
+    .amst-summary__title,
+    .amst-summary__room-name,
+    .amst-summary__room-meta,
+    .amst-summary__rate-name,
+    .amst-summary__cancellation,
+    .amst-summary__stay,
+    .amst-summary__prices,
+    .amst-summary__pay-split,
+    .amst-summary dt,
+    .amst-summary dd,
+    .amst-summary-sheet__title,
+    .amst-payment__secure,
+    .amst-payment__note {
+      @include plain-text;
+    }
+    .amst-details__title {
+      @include amst-text(heading-lg);
+    }
+    .amst-details-card,
+    .amst-summary,
+    .amst-details .amst-payment {
+      background: var(--amst-color-bg-surface);
+      border: 1px solid var(--amst-color-border-subtle);
+      border-radius: var(--amst-radius-lg);
+      box-shadow: var(--amst-shadow-sm);
+    }
+    .amst-details-card__title {
+      @include amst-text(heading-md);
+    }
+    .amst-details-card__intro {
+      @include amst-text(body-md-long);
+      padding-top: var(--amst-space-4);
+      color: var(--amst-color-text-muted);
+    }
+    .amst-details__check-in {
+      @include amst-text(body-md);
+      color: var(--amst-color-text-secondary);
+    }
+    .amst-details__note,
+    .amst-payment__secure,
+    .amst-payment__note {
+      @include amst-text(body-sm);
+      color: var(--amst-color-text-muted);
+    }
+
+    // Field appearance and validation
+    .amst-field__label {
+      @include amst-text(label-md);
+      color: var(--amst-color-text-primary);
+    }
+    .amst-field__required {
+      color: var(--amst-color-danger-default);
+    }
+    .amst-field__input,
+    .amst-phone__country {
+      margin: 0;
+      font-family: var(--amst-font-family);
+      font-style: normal;
+      letter-spacing: normal;
+      text-transform: none;
+      color: var(--amst-color-text-primary);
+      background: var(--amst-color-bg-surface);
+      border: 1px solid var(--amst-color-border-default);
+      border-radius: var(--amst-radius-md);
+      box-shadow: none;
+      @include amst-text(body-lg);
+    }
+    .amst-field__input {
+      appearance: none;
+      &::placeholder {
+        color: var(--amst-color-text-muted);
+        opacity: 1;
+      }
+      &:focus,
+      &:focus-visible {
+        border-style: solid;
+        color: var(--amst-color-text-primary);
+        outline: 0;
+        border-color: var(--amst-color-border-strong);
+        box-shadow: var(--amst-focus-ring);
+      }
+      &[aria-invalid='true'] {
+        border-style: solid;
+        color: var(--amst-color-text-primary);
+        border-color: var(--amst-color-danger-default);
+        box-shadow: var(--amst-focus-ring-danger);
+      }
+      &:disabled {
+        color: var(--amst-color-text-disabled);
+        background: var(--amst-color-bg-subtle);
+        border-color: var(--amst-color-border-subtle);
+        cursor: not-allowed;
+      }
+    }
+    .amst-field__helper,
+    .amst-field__error {
+      @include amst-text(body-sm);
+    }
+    .amst-field__helper {
+      color: var(--amst-color-text-muted);
+    }
+    .amst-field__error {
+      color: var(--amst-color-danger-default);
+    }
+    .amst-phone__country:focus-within {
+      border-color: var(--amst-color-border-strong);
+      box-shadow: var(--amst-focus-ring);
+    }
+    .amst-phone__region {
+      @include amst-text(caption);
+      color: var(--amst-color-text-muted);
+    }
+    .amst-phone__code {
+      @include amst-text(body-lg);
+    }
+    .amst-phone__select {
+      @include amst-text(body-lg);
+      font-family: var(--amst-font-family);
+    }
+
+    // Stepper
+    .amst-stepper,
+    .amst-stepper__step {
+      list-style: none;
+    }
+    .amst-stepper__dot {
+      @include amst-text(label-sm);
+      color: var(--amst-color-text-muted);
+      background: var(--amst-color-bg-surface);
+      border: 1px solid var(--amst-color-border-default);
+      border-radius: 50%;
+    }
+    .amst-stepper__label {
+      @include amst-text(label-md);
+      color: var(--amst-color-text-muted);
+    }
+    .amst-stepper__line {
+      background: var(--amst-color-border-default);
+    }
+    .amst-stepper__step.is-done .amst-stepper__dot,
+    .amst-stepper__step.is-current .amst-stepper__dot {
+      border-color: transparent;
+    }
+    .amst-stepper__step.is-done .amst-stepper__dot {
+      color: var(--amst-color-text-on-success);
+      background: var(--amst-color-success-default);
+    }
+    .amst-stepper__step.is-done .amst-stepper__label {
+      color: var(--amst-color-text-secondary);
+    }
+    .amst-stepper__step.is-current .amst-stepper__dot {
+      color: var(--amst-color-text-on-accent);
+      background: var(--amst-color-accent-default);
+    }
+    .amst-stepper__step.is-current .amst-stepper__label {
+      @include amst-text(strong-md);
+      color: var(--amst-color-text-primary);
+    }
+
+    // Summary
+    .amst-summary__title,
+    .amst-summary-sheet__title {
+      @include amst-text(heading-sm);
+    }
+    .amst-summary__room-name,
+    .amst-summary__rate-name {
+      @include amst-text(strong-md);
+      overflow-wrap: anywhere;
+    }
+    .amst-summary__room-meta,
+    .amst-summary__cancellation,
+    .amst-summary__time {
+      @include amst-text(body-sm);
+      color: var(--amst-color-text-muted);
+      overflow-wrap: anywhere;
+    }
+    .amst-summary__cancellation {
+      &.is-free {
+        color: var(--amst-color-success-default);
+      }
+    }
+    .amst-summary__photo,
+    .amst-summary__placeholder {
+      border-radius: var(--amst-radius-sm);
+    }
+    .amst-summary__placeholder {
+      color: var(--amst-color-icon-default);
+      background: var(--amst-color-placeholder-green);
+    }
+    .amst-summary__rate,
+    .amst-summary__pay-split {
+      background: var(--amst-color-bg-subtle);
+      border-radius: var(--amst-radius-md);
+    }
+    .amst-summary__stay,
+    .amst-summary__prices {
+      margin-top: var(--amst-space-16);
+      padding-top: var(--amst-space-16);
+      border-top: 1px solid var(--amst-color-border-muted);
+    }
+    .amst-summary__row {
+      @include amst-text(body-md);
+      color: var(--amst-color-text-secondary);
+    }
+    .amst-summary__row dt {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      @include amst-text(body-md);
+    }
+    .amst-summary button.amst-link {
+      @include amst-text(label-lg);
+      text-decoration: none;
+      &:not([aria-disabled='true']) {
+        color: var(--amst-color-accent-default);
+      }
+      &:hover:not([aria-disabled='true']) {
+        text-decoration: underline;
+      }
+    }
+    .amst-details .amst-notice--subtle {
+      color: var(--amst-color-text-secondary);
+      background: var(--amst-color-bg-subtle);
+      border-color: var(--amst-color-border-subtle);
+    }
+    .amst-summary__stay dt {
+      color: var(--amst-color-text-muted);
+    }
+    .amst-summary__total {
+      margin-top: var(--amst-space-8);
+      @include amst-text(heading-md);
+      color: var(--amst-color-text-primary);
+    }
+    .amst-summary__pay-split {
+      margin-top: var(--amst-space-8);
+      padding: var(--amst-space-10) var(--amst-space-12);
+    }
+    .amst-summary__pay-split dd {
+      @include amst-text(strong-md);
+      color: var(--amst-color-text-primary);
+    }
+
+    .amst-field__select .amst-icon,
+    .amst-details__check-in .amst-icon,
+    .amst-phone__chevron {
+      color: var(--amst-color-icon-default);
+    }
+    .amst-notice--subtle > .amst-details__cancellation-icon {
+      color: var(--amst-color-success-default);
+    }
+
+    .amst-details__cancellation-lead {
+      color: var(--amst-color-text-primary);
+    }
+
+    // Bar and summary dialog
+    .amst-summary-bar {
+      background: var(--amst-color-bg-surface);
+      border-top: 1px solid var(--amst-color-border-subtle);
+      box-shadow: var(--amst-shadow-sticky);
+    }
+    .amst-summary-bar__price {
+      display: flex;
+      align-items: baseline;
+      gap: var(--amst-space-4);
+      @include amst-text(price-md);
+      color: var(--amst-color-text-primary);
+    }
+    .amst-summary-bar__price--room-name {
+      @include amst-text(strong-md);
+    }
+    .amst-room-card__total > strong,
+    .amst-price-box__total strong,
+    .amst-summary__total strong,
+    .amst-summary-bar__price strong {
+      font: inherit;
+    }
+    .amst-summary-bar__price > span {
+      @include amst-text(label-sm);
+      color: var(--amst-color-text-secondary);
+    }
+    .amst-summary-bar__subline {
+      @include amst-text(body-sm);
+      color: var(--amst-color-text-muted);
+    }
+    button.amst-summary-bar__details,
+    button.amst-summary-sheet__close {
+      @include plain-text;
+      appearance: none;
+      cursor: pointer;
+      background: var(--amst-color-bg-surface);
+      box-shadow: none;
+      text-align: center;
+      &:hover {
+        background: var(--amst-color-bg-hover);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--amst-color-border-strong);
+        outline-offset: 2px;
+        box-shadow: var(--amst-focus-ring);
+      }
+    }
+    button.amst-summary-bar__details {
+      @include amst-text(label-md);
+      padding: 0 var(--amst-space-12);
+      color: var(--amst-color-accent-default);
+      border: 1px solid var(--amst-color-border-default);
+      border-radius: var(--amst-radius-md);
+    }
+    button.amst-summary-sheet__close {
+      color: var(--amst-color-text-primary);
+      border: 0;
+      border-radius: var(--amst-radius-md);
+    }
+    .amst-dialog--summary {
+      color: var(--amst-color-text-primary);
+      background: var(--amst-color-bg-surface);
+      border: 0;
+      border-radius: var(--amst-radius-xl);
+      box-shadow: var(--amst-shadow-lg);
+      &::backdrop {
+        background: var(--amst-color-overlay);
+      }
+    }
+    .amst-summary-sheet__header {
+      border-bottom: 1px solid var(--amst-color-border-muted);
+    }
+    .amst-summary-sheet__body .amst-summary {
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    // Payment option cards and direct single-method content
+    .amst-payment--single .amst-payment__method,
+    .amst-payment--single .amst-payment__method.is-selected {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    .amst-payment__method-title {
+      @include amst-text(heading-sm);
+    }
+    .amst-payment__method-subtitle {
+      @include amst-text(body-md);
+    }
+    .amst-link[aria-disabled='true'] {
+      color: var(--amst-color-text-disabled);
+      cursor: default;
+    }
+    .amst-rate-card:has(.amst-rate-card__input:disabled) {
+      cursor: default;
+      &:not(.is-selected) {
+        background: var(--amst-color-bg-surface);
+      }
+    }
+
+    @container amst-form (min-width: 640px) {
+      .amst-details__title {
+        @include amst-text(heading-xl);
+      }
+    }
+    @media (max-width: 639px) {
+      .amst-dialog--summary {
+        border-radius: var(--amst-radius-xl) var(--amst-radius-xl) 0 0;
+      }
+      .amst-dialog--summary[open] {
+        animation: amst-summary-enter 200ms ease-out;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .amst-dialog--summary[open] {
+        animation: none;
+      }
+    }
+  }
+  @keyframes amst-summary-enter {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}

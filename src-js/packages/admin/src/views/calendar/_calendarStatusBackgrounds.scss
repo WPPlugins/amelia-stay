@@ -1,0 +1,32 @@
+// No show
+@mixin no-show {
+  background-color: var(--theme-ground-level-1-foreground);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--theme-accent-error-o10) 0 4px,
+    transparent 4px 9px
+  );
+  border: 1px solid var(--theme-accent-error-0);
+}
+
+// Out of order
+@mixin out-of-order {
+  background-color: var(--theme-ground-level-2-background);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--theme-main-danube-o10) 0 4px,
+    transparent 4px 9px
+  );
+  border: 1px solid var(--map-base-danube-stroke--2);
+}
+
+// Out of service
+@mixin out-of-service {
+  background-color: var(--theme-ground-level-2-background);
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--map-base-danube-fill--2) 0 4px,
+    transparent 4px 9px
+  );
+  border: 1px solid var(--map-accent-blossom-stroke--1);
+}

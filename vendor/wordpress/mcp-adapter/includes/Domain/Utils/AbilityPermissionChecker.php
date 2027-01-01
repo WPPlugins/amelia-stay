@@ -1,0 +1,49 @@
+<?php
+// Modified by Melograno Ventures on 2027-01-01 for Amelia Stay (PHP scoping and direct access protection).
+
+
+/**
+ * Prepare ability input before checking permissions.
+ *
+ * @package McpAdapter
+ */
+declare (strict_types=1);
+namespace AmeliaStayVendor\WP\MCP\Domain\Utils;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Keep direct permission checks consistent with WP_Ability::execute().
+ *
+ * @since 0.7.2
+ */
+final class AbilityPermissionChecker
+{
+    /**
+     * Apply input preparation before invoking the ability's permission callback.
+     *
+     * @since 0.7.2
+     *
+     * @param \WP_Ability $ability   Ability to check.
+     * @param mixed       $arguments MCP arguments.
+     * @return bool|\WP_Error
+     */
+    public static function check(\WP_Ability $ability, $arguments)
+    {
+        $input = AbilityArgumentNormalizer::normalize($ability, $arguments);
+        // @phpstan-ignore function.alreadyNarrowedType (@todo remove when minimum version is WP7.2)
+        if (method_exists($ability, 'prepare_input')) {
+            $input = $ability->prepare_input($input);
+            return is_wp_error($input) ? $input : $ability->check_permissions($input);
+        }
+        $input = $ability->normalize_input($input);
+        if (is_wp_error($input)) {
+            return $input;
+        }
+        $validity = $ability->validate_input($input);
+        if (is_wp_error($validity)) {
+            return $validity;
+        }
+        return $ability->check_permissions($input);
+    }
+}

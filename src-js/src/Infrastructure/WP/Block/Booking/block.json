@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "ameliastay/booking",
+  "version": "1.3.1",
+  "title": "Booking Form",
+  "category": "ameliastay",
+  "icon": "calendar-alt",
+  "description": "Display the Amelia Stay booking form for a property or accommodation type.",
+  "keywords": [
+    "booking",
+    "hotel",
+    "reservation",
+    "room",
+    "accommodation",
+    "amelia"
+  ],
+  "textdomain": "amelia-stay",
+  "attributes": {
+    "propertyId": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0
+    },
+    "accommodationTypeId": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0
+    },
+    "accommodationTypeIds": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "ratePlanId": {
+      "type": "integer",
+      "default": 0,
+      "minimum": 0
+    },
+    "anchor": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "html": false,
+    "multiple": false,
+    "spacing": {
+      "margin": [
+        "top",
+        "bottom"
+      ]
+    }
+  },
+  "example": {},
+  "editorScript": "ameliastay-booking-block-editor",
+  "editorStyle": [
+    "ameliastay-booking",
+    "ameliastay-booking-block-editor"
+  ],
+  "style": "ameliastay-booking"
+}

@@ -1,0 +1,1222 @@
+{
+  "../../node_modules/.pnpm/amelia-booking-ui@0.0.585_@floating-ui+dom@1.8.0_@tiptap+core@3.31.4_@tiptap+pm@3.31.4__2eb637f8db9966fe86786c2c9a9223c2/node_modules/amelia-booking-ui/dist/chunks/index-z9l8C72U-CqGDl0md.mjs": {
+    "file": "index-z9l8C72U-CqGDl0md.js",
+    "name": "index-z9l8C72U-CqGDl0md",
+    "src": "../../node_modules/.pnpm/amelia-booking-ui@0.0.585_@floating-ui+dom@1.8.0_@tiptap+core@3.31.4_@tiptap+pm@3.31.4__2eb637f8db9966fe86786c2c9a9223c2/node_modules/amelia-booking-ui/dist/chunks/index-z9l8C72U-CqGDl0md.mjs",
+    "isDynamicEntry": true
+  },
+  "_BookingCreateDialog.js": {
+    "file": "BookingCreateDialog.js",
+    "name": "BookingCreateDialog",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_calendar-actions.js",
+      "_CalendarStatusBadge.js",
+      "_luxon.js",
+      "_BookingExternalBlockDialog.js",
+      "_CalendarBookingNotesFields.js",
+      "_slottedDsComponents.js"
+    ]
+  },
+  "_BookingDrawer.js": {
+    "file": "BookingDrawer.js",
+    "name": "BookingDrawer",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_schemas.js",
+      "_iso.js",
+      "_calendar-actions.js",
+      "_CalendarStatusBadge.js",
+      "_luxon.js",
+      "_utilRedirect.js",
+      "_dist.js",
+      "_utilResponsive.js",
+      "_pages.js",
+      "src/main.ts",
+      "_BookingExternalBlockDialog.js",
+      "_CalendarBookingNotesFields.js",
+      "_slottedDsComponents.js",
+      "_CalendarUnassignedDialog.js",
+      "_CalendarChangeComparison.js",
+      "_InlineEditableNote.js"
+    ]
+  },
+  "_BookingExternalBlockDialog.js": {
+    "file": "BookingExternalBlockDialog.js",
+    "name": "BookingExternalBlockDialog",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_CalendarStatusBadge.js",
+      "_utilResponsive.js"
+    ]
+  },
+  "_CalendarBlockDialog.js": {
+    "file": "CalendarBlockDialog.js",
+    "name": "CalendarBlockDialog",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_schemas.js",
+      "_iso.js",
+      "_luxon.js"
+    ]
+  },
+  "_CalendarBookingNotesFields.js": {
+    "file": "CalendarBookingNotesFields.js",
+    "name": "CalendarBookingNotesFields",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_luxon.js"
+    ]
+  },
+  "_CalendarChangeComparison.js": {
+    "file": "CalendarChangeComparison.js",
+    "name": "CalendarChangeComparison",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_CalendarStatusBadge.js"
+    ]
+  },
+  "_CalendarDateNavigation.js": {
+    "file": "CalendarDateNavigation.js",
+    "name": "CalendarDateNavigation",
+    "imports": [
+      "__plugin-vue_export-helper.js"
+    ]
+  },
+  "_CalendarDateRangeActionBar.js": {
+    "file": "CalendarDateRangeActionBar.js",
+    "name": "CalendarDateRangeActionBar",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_luxon.js"
+    ]
+  },
+  "_CalendarServicePeriodCreateDialog.js": {
+    "file": "CalendarServicePeriodCreateDialog.js",
+    "name": "CalendarServicePeriodCreateDialog",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_calendar-actions.js",
+      "_luxon.js",
+      "_calendarDate.js"
+    ]
+  },
+  "_CalendarStatusBadge.js": {
+    "file": "CalendarStatusBadge.js",
+    "name": "CalendarStatusBadge",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_schemas.js",
+      "_iso.js",
+      "_calendar-actions.js",
+      "_calendar.js",
+      "_luxon.js",
+      "src/main.ts"
+    ]
+  },
+  "_CalendarUnassignedDialog.js": {
+    "file": "CalendarUnassignedDialog.js",
+    "name": "CalendarUnassignedDialog",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_pinia.js",
+      "_CalendarStatusBadge.js",
+      "_luxon.js",
+      "_dist.js",
+      "_BookingExternalBlockDialog.js"
+    ]
+  },
+  "_FormSection.js": {
+    "file": "FormSection.js",
+    "name": "FormSection",
+    "imports": [
+      "__plugin-vue_export-helper.js"
+    ]
+  },
+  "_InlineEditableNote.js": {
+    "file": "InlineEditableNote.js",
+    "name": "InlineEditableNote",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js"
+    ]
+  },
+  "_PageHeader.js": {
+    "file": "PageHeader.js",
+    "name": "PageHeader",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_utilRedirect.js",
+      "_extension.js",
+      "_pages.js",
+      "_links.js"
+    ]
+  },
+  "_RatePlanPriceComparison.js": {
+    "file": "RatePlanPriceComparison.js",
+    "name": "RatePlanPriceComparison",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_rate-plans.js",
+      "_bookingPolicies.js",
+      "_luxon.js",
+      "_slottedDsComponents.js"
+    ]
+  },
+  "_SettingsCard.js": {
+    "file": "SettingsCard.js",
+    "name": "SettingsCard",
+    "imports": [
+      "__plugin-vue_export-helper.js"
+    ]
+  },
+  "_WelcomePaymentsNote.js": {
+    "file": "WelcomePaymentsNote.js",
+    "name": "WelcomePaymentsNote",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_setup.js",
+      "_utilRedirect.js",
+      "_extension.js",
+      "_pages.js"
+    ]
+  },
+  "__plugin-vue_export-helper.js": {
+    "file": "_plugin-vue_export-helper.js",
+    "name": "_plugin-vue_export-helper",
+    "dynamicImports": [
+      "../../node_modules/.pnpm/amelia-booking-ui@0.0.585_@floating-ui+dom@1.8.0_@tiptap+core@3.31.4_@tiptap+pm@3.31.4__2eb637f8db9966fe86786c2c9a9223c2/node_modules/amelia-booking-ui/dist/chunks/index-z9l8C72U-CqGDl0md.mjs"
+    ]
+  },
+  "_accommodationTypeManageStore.js": {
+    "file": "accommodationTypeManageStore.js",
+    "name": "accommodationTypeManageStore",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_pages.js",
+      "_utilFormTabErrors.js"
+    ]
+  },
+  "_actionEntityStore.js": {
+    "file": "actionEntityStore.js",
+    "name": "actionEntityStore",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_pinia.js",
+      "_schemas.js",
+      "_luxon.js"
+    ]
+  },
+  "_ai-setup.js": {
+    "file": "ai-setup.js",
+    "name": "ai-setup",
+    "imports": [
+      "_schemas.js"
+    ]
+  },
+  "_ai-setup2.js": {
+    "file": "ai-setup2.js",
+    "name": "ai-setup",
+    "imports": [
+      "_pinia.js",
+      "_ai-setup.js"
+    ]
+  },
+  "_amenities.js": {
+    "file": "amenities.js",
+    "name": "amenities",
+    "imports": [
+      "_actionEntityStore.js",
+      "_pinia.js"
+    ]
+  },
+  "_bookingPolicies.js": {
+    "file": "bookingPolicies.js",
+    "name": "bookingPolicies",
+    "imports": [
+      "_pinia.js",
+      "_schemas.js"
+    ]
+  },
+  "_calendar-actions.js": {
+    "file": "calendar-actions.js",
+    "name": "calendar-actions",
+    "imports": [
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_schemas.js",
+      "_iso.js",
+      "_coerce.js",
+      "_charges.js"
+    ]
+  },
+  "_calendar-preferences.js": {
+    "file": "calendar-preferences.js",
+    "name": "calendar-preferences",
+    "imports": [
+      "_schemas.js"
+    ]
+  },
+  "_calendar.js": {
+    "file": "calendar.js",
+    "name": "calendar",
+    "imports": [
+      "_schemas.js",
+      "_iso.js"
+    ]
+  },
+  "_calendarDate.js": {
+    "file": "calendarDate.js",
+    "name": "calendarDate",
+    "imports": [
+      "_luxon.js"
+    ]
+  },
+  "_calendarRoomStatusDrawer.js": {
+    "file": "calendarRoomStatusDrawer.js",
+    "name": "calendarRoomStatusDrawer",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_calendar-actions.js",
+      "_luxon.js"
+    ]
+  },
+  "_calendarUnassigned.js": {
+    "file": "calendarUnassigned.js",
+    "name": "calendarUnassigned",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_luxon.js",
+      "_dist.js"
+    ]
+  },
+  "_chargeManageStore.js": {
+    "file": "chargeManageStore.js",
+    "name": "chargeManageStore",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_chargeStore.js",
+      "_pages.js",
+      "_utilFormTabErrors.js"
+    ]
+  },
+  "_chargeStore.js": {
+    "file": "chargeStore.js",
+    "name": "chargeStore",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_charges.js",
+      "_luxon.js"
+    ]
+  },
+  "_charges.js": {
+    "file": "charges.js",
+    "name": "charges",
+    "imports": [
+      "_schemas.js"
+    ]
+  },
+  "_coerce.js": {
+    "file": "coerce.js",
+    "name": "coerce",
+    "imports": [
+      "_schemas.js"
+    ]
+  },
+  "_dist.js": {
+    "file": "dist.js",
+    "name": "dist",
+    "imports": [
+      "__plugin-vue_export-helper.js"
+    ]
+  },
+  "_extension.js": {
+    "file": "extension.js",
+    "name": "extension"
+  },
+  "_iso.js": {
+    "file": "iso.js",
+    "name": "iso",
+    "imports": [
+      "_schemas.js"
+    ]
+  },
+  "_links.js": {
+    "file": "links.js",
+    "name": "links"
+  },
+  "_luxon.js": {
+    "file": "luxon.js",
+    "name": "luxon"
+  },
+  "_pages.js": {
+    "file": "pages.js",
+    "name": "pages"
+  },
+  "_pinia.js": {
+    "file": "pinia.js",
+    "name": "pinia",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_schemas.js"
+    ]
+  },
+  "_rate-plans.js": {
+    "file": "rate-plans.js",
+    "name": "rate-plans",
+    "imports": [
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_schemas.js",
+      "_coerce.js"
+    ]
+  },
+  "_schemas.js": {
+    "file": "schemas.js",
+    "name": "schemas"
+  },
+  "_setup.js": {
+    "file": "setup.js",
+    "name": "setup",
+    "imports": [
+      "_pinia.js",
+      "_schemas.js",
+      "_ai-setup.js"
+    ]
+  },
+  "_slottedDsComponents.js": {
+    "file": "slottedDsComponents.js",
+    "name": "slottedDsComponents",
+    "imports": [
+      "__plugin-vue_export-helper.js"
+    ]
+  },
+  "_useApi-CUWMwLLw.js": {
+    "file": "useApi-CUWMwLLw.js",
+    "name": "useApi-CUWMwLLw",
+    "imports": [
+      "__plugin-vue_export-helper.js"
+    ]
+  },
+  "_useBookingCreate.js": {
+    "file": "useBookingCreate.js",
+    "name": "useBookingCreate",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_pinia.js",
+      "_calendar-actions.js",
+      "_CalendarStatusBadge.js"
+    ]
+  },
+  "_useBookingPolicies.js": {
+    "file": "useBookingPolicies.js",
+    "name": "useBookingPolicies",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_bookingPolicies.js"
+    ]
+  },
+  "_useRadioGroupKeys.js": {
+    "file": "useRadioGroupKeys.js",
+    "name": "useRadioGroupKeys"
+  },
+  "_useRateEditNavigation.js": {
+    "file": "useRateEditNavigation.js",
+    "name": "useRateEditNavigation",
+    "imports": [
+      "__plugin-vue_export-helper.js"
+    ]
+  },
+  "_utilFocusInvalidField.js": {
+    "file": "utilFocusInvalidField.js",
+    "name": "utilFocusInvalidField"
+  },
+  "_utilFormTabErrors.js": {
+    "file": "utilFormTabErrors.js",
+    "name": "utilFormTabErrors",
+    "imports": [
+      "__plugin-vue_export-helper.js"
+    ]
+  },
+  "_utilRedirect.js": {
+    "file": "utilRedirect.js",
+    "name": "utilRedirect"
+  },
+  "_utilResponsive.js": {
+    "file": "utilResponsive.js",
+    "name": "utilResponsive",
+    "imports": [
+      "_dist.js"
+    ]
+  },
+  "_utilWelcomeForm.js": {
+    "file": "utilWelcomeForm.js",
+    "name": "utilWelcomeForm"
+  },
+  "_vuedraggable.umd.js": {
+    "file": "vuedraggable.umd.js",
+    "name": "vuedraggable.umd",
+    "imports": [
+      "__plugin-vue_export-helper.js"
+    ]
+  },
+  "_welcomeAiStore.js": {
+    "file": "welcomeAiStore.js",
+    "name": "welcomeAiStore",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_pinia.js",
+      "_ai-setup2.js",
+      "_utilWelcomeForm.js"
+    ]
+  },
+  "_welcomeManualDraft.js": {
+    "file": "welcomeManualDraft.js",
+    "name": "welcomeManualDraft",
+    "imports": [
+      "_utilWelcomeForm.js"
+    ]
+  },
+  "_welcomeManualStore.js": {
+    "file": "welcomeManualStore.js",
+    "name": "welcomeManualStore",
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_ai-setup2.js",
+      "_utilWelcomeForm.js",
+      "_welcomeManualDraft.js"
+    ]
+  },
+  "src/assets/fonts/roboto/Roboto-Bold.woff": {
+    "file": "assets/Roboto-Bold.woff",
+    "src": "src/assets/fonts/roboto/Roboto-Bold.woff"
+  },
+  "src/assets/fonts/roboto/Roboto-Bold.woff2": {
+    "file": "assets/Roboto-Bold.woff2",
+    "src": "src/assets/fonts/roboto/Roboto-Bold.woff2"
+  },
+  "src/assets/fonts/roboto/Roboto-Medium.woff": {
+    "file": "assets/Roboto-Medium.woff",
+    "src": "src/assets/fonts/roboto/Roboto-Medium.woff"
+  },
+  "src/assets/fonts/roboto/Roboto-Medium.woff2": {
+    "file": "assets/Roboto-Medium.woff2",
+    "src": "src/assets/fonts/roboto/Roboto-Medium.woff2"
+  },
+  "src/assets/fonts/roboto/Roboto-Regular.woff": {
+    "file": "assets/Roboto-Regular.woff",
+    "src": "src/assets/fonts/roboto/Roboto-Regular.woff"
+  },
+  "src/assets/fonts/roboto/Roboto-Regular.woff2": {
+    "file": "assets/Roboto-Regular.woff2",
+    "src": "src/assets/fonts/roboto/Roboto-Regular.woff2"
+  },
+  "src/components/booking/BookingOverdueDialog.vue": {
+    "file": "BookingOverdueDialog.js",
+    "name": "BookingOverdueDialog",
+    "src": "src/components/booking/BookingOverdueDialog.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_luxon.js"
+    ]
+  },
+  "src/main.ts": {
+    "file": "main.js",
+    "name": "main",
+    "src": "src/main.ts",
+    "isEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_calendar.js",
+      "_luxon.js",
+      "_utilRedirect.js",
+      "_dist.js",
+      "_utilResponsive.js",
+      "_extension.js",
+      "_pages.js",
+      "_useApi-CUWMwLLw.js",
+      "_PageHeader.js",
+      "_vuedraggable.umd.js"
+    ],
+    "dynamicImports": [
+      "src/views/settings/sections/general/SettingsGeneral.vue",
+      "src/views/settings/sections/notifications/SettingsNotifications.vue",
+      "src/views/settings/sections/payments/SettingsPayments.vue",
+      "src/views/settings/sections/advanced/SettingsAdvanced.vue",
+      "src/views/settings/SettingsPage.vue",
+      "src/views/welcome/manual/steps/StepWelcome.vue",
+      "src/views/welcome/manual/steps/StepProperty.vue",
+      "src/views/welcome/manual/steps/StepRooms.vue",
+      "src/views/welcome/manual/steps/StepPrices.vue",
+      "src/views/welcome/manual/steps/StepPolicy.vue",
+      "src/views/welcome/manual/steps/StepBookingPage.vue",
+      "src/views/welcome/WelcomePage.vue",
+      "src/views/welcome/WelcomeChoice.vue",
+      "src/views/welcome/ai/WelcomeAiSetup.vue",
+      "src/views/welcome/manual/WelcomeManualSetup.vue",
+      "_BookingDrawer.js",
+      "src/views/dashboard/DashboardPage.vue",
+      "src/views/calendar/CalendarPage.vue",
+      "src/views/finance/FinancePage.vue",
+      "src/views/property/PropertyPage.vue",
+      "src/views/property/accommodation-types/accommodation-type-manage/AccommodationTypeManagePage.vue",
+      "src/views/property/accommodation-types/accommodation-type-manage/sections/details/AccommodationTypeManageDetails.vue",
+      "src/views/property/accommodation-types/accommodation-type-manage/sections/configuration/AccommodationTypeManageConfiguration.vue",
+      "src/views/property/accommodation-types/accommodation-type-manage/sections/amenities/AccommodationTypeManageAmenities.vue",
+      "src/views/property/accommodation-types/accommodation-type-manage/sections/photos/AccommodationTypeManagePhotos.vue",
+      "src/views/pricing/PricingPage.vue",
+      "src/views/pricing/policies/BookingPolicyManagePage.vue",
+      "src/views/pricing/charge/charge-manage/ChargeManagePage.vue",
+      "src/views/pricing/charge/charge-manage/sections/ChargeManageDetails.vue",
+      "src/views/pricing/charge/charge-manage/sections/ChargeManageCalculation.vue",
+      "src/views/pricing/charge/charge-manage/sections/ChargeManageApplicability.vue",
+      "src/views/pricing/plans/RatePlanManagePage.vue",
+      "src/views/bookings/BookingsPage.vue"
+    ],
+    "assets": [
+      "assets/Roboto-Bold.woff",
+      "assets/Roboto-Bold.woff2",
+      "assets/Roboto-Medium.woff",
+      "assets/Roboto-Medium.woff2",
+      "assets/Roboto-Regular.woff",
+      "assets/Roboto-Regular.woff2"
+    ]
+  },
+  "src/views/bookings/BookingsPage.vue": {
+    "file": "BookingsPage.js",
+    "name": "BookingsPage",
+    "src": "src/views/bookings/BookingsPage.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_schemas.js",
+      "_calendar-actions.js",
+      "_CalendarStatusBadge.js",
+      "_BookingDrawer.js",
+      "_luxon.js",
+      "_utilRedirect.js",
+      "_dist.js",
+      "_utilResponsive.js",
+      "_pages.js",
+      "src/main.ts",
+      "_BookingCreateDialog.js",
+      "_useBookingCreate.js"
+    ]
+  },
+  "src/views/calendar/CalendarPage.vue": {
+    "file": "CalendarPage.js",
+    "name": "CalendarPage",
+    "src": "src/views/calendar/CalendarPage.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_calendar-actions.js",
+      "_CalendarStatusBadge.js",
+      "_calendar-preferences.js",
+      "_luxon.js",
+      "_dist.js",
+      "_utilResponsive.js",
+      "_useApi-CUWMwLLw.js",
+      "src/main.ts",
+      "_CalendarDateRangeActionBar.js",
+      "_calendarDate.js",
+      "_CalendarDateNavigation.js",
+      "_calendarUnassigned.js"
+    ],
+    "dynamicImports": [
+      "src/views/calendar/_components/CalendarExternalBlockDrawer.vue",
+      "_BookingDrawer.js",
+      "_BookingExternalBlockDialog.js",
+      "_BookingCreateDialog.js",
+      "src/components/booking/BookingOverdueDialog.vue",
+      "_CalendarUnassignedDialog.js",
+      "src/views/calendar/_components/CalendarConflictsDialog.vue",
+      "_CalendarServicePeriodCreateDialog.js",
+      "_CalendarBlockDialog.js",
+      "src/views/calendar/_components/CalendarRoomStatusDrawer.vue",
+      "src/views/calendar/_components/CalendarEventChangeDialog.vue",
+      "src/views/calendar/_components/CalendarPersonalSettingsDialog.vue"
+    ]
+  },
+  "src/views/calendar/_components/CalendarConflictsDialog.vue": {
+    "file": "CalendarConflictsDialog.js",
+    "name": "CalendarConflictsDialog",
+    "src": "src/views/calendar/_components/CalendarConflictsDialog.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "src/views/calendar/CalendarPage.vue"
+    ]
+  },
+  "src/views/calendar/_components/CalendarEventChangeDialog.vue": {
+    "file": "CalendarEventChangeDialog.js",
+    "name": "CalendarEventChangeDialog",
+    "src": "src/views/calendar/_components/CalendarEventChangeDialog.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_luxon.js",
+      "_CalendarChangeComparison.js",
+      "src/views/calendar/CalendarPage.vue"
+    ]
+  },
+  "src/views/calendar/_components/CalendarExternalBlockDrawer.vue": {
+    "file": "CalendarExternalBlockDrawer.js",
+    "name": "CalendarExternalBlockDrawer",
+    "src": "src/views/calendar/_components/CalendarExternalBlockDrawer.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_pinia.js",
+      "_CalendarBlockDialog.js",
+      "_luxon.js",
+      "src/main.ts",
+      "src/views/calendar/CalendarPage.vue"
+    ]
+  },
+  "src/views/calendar/_components/CalendarPersonalSettingsDialog.vue": {
+    "file": "CalendarPersonalSettingsDialog.js",
+    "name": "CalendarPersonalSettingsDialog",
+    "src": "src/views/calendar/_components/CalendarPersonalSettingsDialog.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_calendar-preferences.js"
+    ]
+  },
+  "src/views/calendar/_components/CalendarRoomStatusDrawer.vue": {
+    "file": "CalendarRoomStatusDrawer2.js",
+    "name": "CalendarRoomStatusDrawer",
+    "src": "src/views/calendar/_components/CalendarRoomStatusDrawer.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_CalendarStatusBadge.js",
+      "_luxon.js",
+      "_utilResponsive.js",
+      "src/main.ts",
+      "_InlineEditableNote.js",
+      "src/views/calendar/CalendarPage.vue",
+      "_calendarRoomStatusDrawer.js"
+    ]
+  },
+  "src/views/dashboard/DashboardPage.vue": {
+    "file": "DashboardPage.js",
+    "name": "DashboardPage",
+    "src": "src/views/dashboard/DashboardPage.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_BookingDrawer.js",
+      "_setup.js",
+      "_luxon.js",
+      "_utilRedirect.js",
+      "_dist.js",
+      "_pages.js",
+      "_useApi-CUWMwLLw.js",
+      "src/main.ts",
+      "_BookingCreateDialog.js",
+      "_useBookingCreate.js",
+      "_CalendarDateNavigation.js",
+      "_calendarUnassigned.js"
+    ]
+  },
+  "src/views/finance/FinancePage.vue": {
+    "file": "FinancePage.js",
+    "name": "FinancePage",
+    "src": "src/views/finance/FinancePage.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_CalendarStatusBadge.js",
+      "_BookingDrawer.js",
+      "_luxon.js",
+      "_utilRedirect.js",
+      "_dist.js",
+      "_utilResponsive.js",
+      "_pages.js",
+      "src/main.ts"
+    ]
+  },
+  "src/views/pricing/PricingPage.vue": {
+    "file": "PricingPage.js",
+    "name": "PricingPage",
+    "src": "src/views/pricing/PricingPage.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_RatePlanPriceComparison.js",
+      "_pinia.js",
+      "_schemas.js",
+      "_rate-plans.js",
+      "_chargeStore.js",
+      "_bookingPolicies.js",
+      "_luxon.js",
+      "_dist.js",
+      "_utilResponsive.js",
+      "_pages.js",
+      "_useApi-CUWMwLLw.js",
+      "_vuedraggable.umd.js",
+      "src/main.ts",
+      "_CalendarDateRangeActionBar.js",
+      "_CalendarDateNavigation.js",
+      "_useRateEditNavigation.js",
+      "_useBookingPolicies.js"
+    ]
+  },
+  "src/views/pricing/charge/charge-manage/ChargeManagePage.vue": {
+    "file": "ChargeManagePage.js",
+    "name": "ChargeManagePage",
+    "src": "src/views/pricing/charge/charge-manage/ChargeManagePage.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_chargeStore.js",
+      "_utilResponsive.js",
+      "_pages.js",
+      "_useApi-CUWMwLLw.js",
+      "src/main.ts",
+      "_chargeManageStore.js",
+      "_utilFocusInvalidField.js"
+    ]
+  },
+  "src/views/pricing/charge/charge-manage/sections/ChargeManageApplicability.vue": {
+    "file": "ChargeManageApplicability.js",
+    "name": "ChargeManageApplicability",
+    "src": "src/views/pricing/charge/charge-manage/sections/ChargeManageApplicability.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_chargeStore.js",
+      "_chargeManageStore.js"
+    ]
+  },
+  "src/views/pricing/charge/charge-manage/sections/ChargeManageCalculation.vue": {
+    "file": "ChargeManageCalculation.js",
+    "name": "ChargeManageCalculation",
+    "src": "src/views/pricing/charge/charge-manage/sections/ChargeManageCalculation.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_chargeManageStore.js",
+      "_FormSection.js"
+    ]
+  },
+  "src/views/pricing/charge/charge-manage/sections/ChargeManageDetails.vue": {
+    "file": "ChargeManageDetails.js",
+    "name": "ChargeManageDetails",
+    "src": "src/views/pricing/charge/charge-manage/sections/ChargeManageDetails.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_pinia.js",
+      "_chargeManageStore.js"
+    ]
+  },
+  "src/views/pricing/plans/RatePlanManagePage.vue": {
+    "file": "RatePlanManagePage.js",
+    "name": "RatePlanManagePage",
+    "src": "src/views/pricing/plans/RatePlanManagePage.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_RatePlanPriceComparison.js",
+      "_pinia.js",
+      "_rate-plans.js",
+      "_luxon.js",
+      "_utilResponsive.js",
+      "_useApi-CUWMwLLw.js",
+      "src/main.ts",
+      "_slottedDsComponents.js",
+      "_utilFormTabErrors.js",
+      "_utilFocusInvalidField.js"
+    ]
+  },
+  "src/views/pricing/policies/BookingPolicyManagePage.vue": {
+    "file": "BookingPolicyManagePage.js",
+    "name": "BookingPolicyManagePage",
+    "src": "src/views/pricing/policies/BookingPolicyManagePage.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_bookingPolicies.js",
+      "_dist.js",
+      "_useApi-CUWMwLLw.js",
+      "src/main.ts",
+      "_slottedDsComponents.js",
+      "_useBookingPolicies.js"
+    ]
+  },
+  "src/views/property/PropertyPage.vue": {
+    "file": "PropertyPage.js",
+    "name": "PropertyPage",
+    "src": "src/views/property/PropertyPage.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_schemas.js",
+      "_iso.js",
+      "_calendar-actions.js",
+      "_rate-plans.js",
+      "_amenities.js",
+      "_utilWelcomeForm.js",
+      "_luxon.js",
+      "_utilRedirect.js",
+      "_dist.js",
+      "_utilResponsive.js",
+      "_pages.js",
+      "_useApi-CUWMwLLw.js",
+      "_vuedraggable.umd.js",
+      "src/main.ts",
+      "_calendarRoomStatusDrawer.js",
+      "_CalendarServicePeriodCreateDialog.js",
+      "_useRateEditNavigation.js",
+      "_utilFocusInvalidField.js",
+      "_SettingsCard.js"
+    ]
+  },
+  "src/views/property/accommodation-types/accommodation-type-manage/AccommodationTypeManagePage.vue": {
+    "file": "AccommodationTypeManagePage.js",
+    "name": "AccommodationTypeManagePage",
+    "src": "src/views/property/accommodation-types/accommodation-type-manage/AccommodationTypeManagePage.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_utilResponsive.js",
+      "_pages.js",
+      "_useApi-CUWMwLLw.js",
+      "src/main.ts",
+      "_utilFocusInvalidField.js",
+      "_accommodationTypeManageStore.js"
+    ]
+  },
+  "src/views/property/accommodation-types/accommodation-type-manage/sections/amenities/AccommodationTypeManageAmenities.vue": {
+    "file": "AccommodationTypeManageAmenities.js",
+    "name": "AccommodationTypeManageAmenities",
+    "src": "src/views/property/accommodation-types/accommodation-type-manage/sections/amenities/AccommodationTypeManageAmenities.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_amenities.js",
+      "_utilResponsive.js",
+      "_accommodationTypeManageStore.js"
+    ]
+  },
+  "src/views/property/accommodation-types/accommodation-type-manage/sections/configuration/AccommodationTypeManageConfiguration.vue": {
+    "file": "AccommodationTypeManageConfiguration.js",
+    "name": "AccommodationTypeManageConfiguration",
+    "src": "src/views/property/accommodation-types/accommodation-type-manage/sections/configuration/AccommodationTypeManageConfiguration.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_accommodationTypeManageStore.js"
+    ]
+  },
+  "src/views/property/accommodation-types/accommodation-type-manage/sections/details/AccommodationTypeManageDetails.vue": {
+    "file": "AccommodationTypeManageDetails.js",
+    "name": "AccommodationTypeManageDetails",
+    "src": "src/views/property/accommodation-types/accommodation-type-manage/sections/details/AccommodationTypeManageDetails.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_pinia.js",
+      "_accommodationTypeManageStore.js"
+    ]
+  },
+  "src/views/property/accommodation-types/accommodation-type-manage/sections/photos/AccommodationTypeManagePhotos.vue": {
+    "file": "AccommodationTypeManagePhotos.js",
+    "name": "AccommodationTypeManagePhotos",
+    "src": "src/views/property/accommodation-types/accommodation-type-manage/sections/photos/AccommodationTypeManagePhotos.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_vuedraggable.umd.js",
+      "_accommodationTypeManageStore.js"
+    ]
+  },
+  "src/views/settings/SettingsPage.vue": {
+    "file": "SettingsPage.js",
+    "name": "SettingsPage",
+    "src": "src/views/settings/SettingsPage.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_utilResponsive.js",
+      "_extension.js",
+      "_useApi-CUWMwLLw.js",
+      "_PageHeader.js",
+      "src/main.ts"
+    ]
+  },
+  "src/views/settings/sections/advanced/SettingsAdvanced.vue": {
+    "file": "SettingsAdvanced.js",
+    "name": "SettingsAdvanced",
+    "src": "src/views/settings/sections/advanced/SettingsAdvanced.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_luxon.js",
+      "_dist.js",
+      "_SettingsCard.js"
+    ]
+  },
+  "src/views/settings/sections/general/SettingsGeneral.vue": {
+    "file": "SettingsGeneral.js",
+    "name": "SettingsGeneral",
+    "src": "src/views/settings/sections/general/SettingsGeneral.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_dist.js",
+      "_links.js",
+      "_SettingsCard.js"
+    ]
+  },
+  "src/views/settings/sections/notifications/SettingsNotifications.vue": {
+    "file": "SettingsNotifications.js",
+    "name": "SettingsNotifications",
+    "src": "src/views/settings/sections/notifications/SettingsNotifications.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_SettingsCard.js"
+    ]
+  },
+  "src/views/settings/sections/payments/SettingsPayments.vue": {
+    "file": "SettingsPayments.js",
+    "name": "SettingsPayments",
+    "src": "src/views/settings/sections/payments/SettingsPayments.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_utilRedirect.js",
+      "_pages.js",
+      "_useApi-CUWMwLLw.js",
+      "src/main.ts",
+      "_SettingsCard.js"
+    ]
+  },
+  "src/views/welcome/WelcomeChoice.vue": {
+    "file": "WelcomeChoice.js",
+    "name": "WelcomeChoice",
+    "src": "src/views/welcome/WelcomeChoice.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_pinia.js",
+      "_pages.js",
+      "_useApi-CUWMwLLw.js",
+      "_welcomeAiStore.js"
+    ]
+  },
+  "src/views/welcome/WelcomePage.vue": {
+    "file": "WelcomePage.js",
+    "name": "WelcomePage",
+    "src": "src/views/welcome/WelcomePage.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "src/main.ts"
+    ]
+  },
+  "src/views/welcome/ai/WelcomeAiSetup.vue": {
+    "file": "WelcomeAiSetup.js",
+    "name": "WelcomeAiSetup",
+    "src": "src/views/welcome/ai/WelcomeAiSetup.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_utilWelcomeForm.js",
+      "_utilRedirect.js",
+      "_dist.js",
+      "_pages.js",
+      "_useApi-CUWMwLLw.js",
+      "_links.js",
+      "_welcomeAiStore.js",
+      "_welcomeManualDraft.js",
+      "_WelcomePaymentsNote.js"
+    ]
+  },
+  "src/views/welcome/manual/WelcomeManualSetup.vue": {
+    "file": "WelcomeManualSetup.js",
+    "name": "WelcomeManualSetup",
+    "src": "src/views/welcome/manual/WelcomeManualSetup.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_pages.js",
+      "_useApi-CUWMwLLw.js",
+      "_welcomeManualDraft.js",
+      "_welcomeManualStore.js"
+    ]
+  },
+  "src/views/welcome/manual/steps/StepBookingPage.vue": {
+    "file": "StepBookingPage.js",
+    "name": "StepBookingPage",
+    "src": "src/views/welcome/manual/steps/StepBookingPage.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_utilWelcomeForm.js",
+      "_utilRedirect.js",
+      "_pages.js",
+      "_links.js",
+      "_WelcomePaymentsNote.js",
+      "_welcomeManualStore.js"
+    ]
+  },
+  "src/views/welcome/manual/steps/StepPolicy.vue": {
+    "file": "StepPolicy.js",
+    "name": "StepPolicy",
+    "src": "src/views/welcome/manual/steps/StepPolicy.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_pinia.js",
+      "_welcomeManualDraft.js",
+      "_welcomeManualStore.js",
+      "_useRadioGroupKeys.js"
+    ]
+  },
+  "src/views/welcome/manual/steps/StepPrices.vue": {
+    "file": "StepPrices.js",
+    "name": "StepPrices",
+    "src": "src/views/welcome/manual/steps/StepPrices.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_pinia.js",
+      "_utilWelcomeForm.js",
+      "_slottedDsComponents.js",
+      "_FormSection.js",
+      "_welcomeManualDraft.js",
+      "_welcomeManualStore.js"
+    ]
+  },
+  "src/views/welcome/manual/steps/StepProperty.vue": {
+    "file": "StepProperty.js",
+    "name": "StepProperty",
+    "src": "src/views/welcome/manual/steps/StepProperty.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_utilWelcomeForm.js",
+      "_FormSection.js",
+      "_welcomeManualDraft.js",
+      "_welcomeManualStore.js",
+      "_useRadioGroupKeys.js"
+    ]
+  },
+  "src/views/welcome/manual/steps/StepRooms.vue": {
+    "file": "StepRooms.js",
+    "name": "StepRooms",
+    "src": "src/views/welcome/manual/steps/StepRooms.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_pinia.js",
+      "_utilWelcomeForm.js",
+      "_dist.js",
+      "_FormSection.js",
+      "_welcomeManualDraft.js",
+      "_welcomeManualStore.js"
+    ]
+  },
+  "src/views/welcome/manual/steps/StepWelcome.vue": {
+    "file": "StepWelcome.js",
+    "name": "StepWelcome",
+    "src": "src/views/welcome/manual/steps/StepWelcome.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "__plugin-vue_export-helper.js",
+      "_actionEntityStore.js",
+      "_pinia.js",
+      "_setup.js",
+      "_utilRedirect.js",
+      "_pages.js",
+      "_useApi-CUWMwLLw.js"
+    ]
+  },
+  "style.css": {
+    "file": "assets/style.css",
+    "src": "style.css"
+  }
+}

@@ -1,0 +1,769 @@
+@use './text' as *;
+
+// Room details keep layout usable when a theme supplies its own appearance.
+@mixin structure {
+  .amst-booking-form {
+    // Dialog shell and independently scrolling body.
+    .amst-dialog--room {
+      container: amst-dialog / inline-size;
+      position: fixed;
+      inset: 0;
+      width: min(1040px, calc(100vw - 48px));
+      max-width: none;
+      max-height: calc(100dvh - 48px);
+      margin: auto;
+      padding: var(--amst-space-0);
+      overflow: hidden;
+    }
+    .amst-dialog--room[open] {
+      display: flex;
+      flex-direction: column;
+    }
+    .amst-room-dialog__header {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: var(--amst-space-12);
+      padding: var(--amst-space-16) var(--amst-space-16) var(--amst-space-16) var(--amst-space-24);
+    }
+    .amst-room-dialog__title {
+      flex: 1;
+      min-width: 0;
+    }
+    .amst-room-dialog__close {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      padding: var(--amst-space-0);
+    }
+    .amst-room-dialog__body {
+      display: grid;
+      min-height: 0;
+      min-width: 0;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--amst-space-20);
+      padding: var(--amst-space-24);
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    .amst-room-dialog__info,
+    .amst-room-dialog__booking {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: var(--amst-space-20);
+    }
+    .amst-room-dialog__name,
+    .amst-room-dialog__mobile-title,
+    .amst-room-dialog__sticky {
+      display: none;
+    }
+    .amst-room-dialog__about,
+    .amst-room-dialog__amenities,
+    .amst-room-dialog__check-in,
+    .amst-room-dialog__cancellation,
+    .amst-room-dialog__rates {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-12);
+    }
+    .amst-room-dialog__facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--amst-space-8);
+    }
+    .amst-room-dialog__fact,
+    .amst-room-dialog__amenity,
+    .amst-room-dialog__check-in-line,
+    .amst-room-dialog__units {
+      display: flex;
+      align-items: center;
+      gap: var(--amst-space-10);
+      min-width: 0;
+    }
+    .amst-room-dialog__fact {
+      min-height: 26px;
+      padding: var(--amst-space-0) var(--amst-space-10);
+      gap: var(--amst-space-6);
+    }
+    // Availability text can wrap; the icon stays beside its first line (Meta sm).
+    .amst-room-dialog__units {
+      align-items: flex-start;
+      gap: var(--amst-space-6);
+    }
+    .amst-room-dialog__rate-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-10);
+    }
+    .amst-room-dialog__amenities-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--amst-space-10) var(--amst-space-16);
+    }
+    .amst-room-dialog__rate-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-8);
+    }
+    .amst-room-dialog__availability {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-14);
+    }
+    .amst-room-dialog__error {
+      flex-wrap: wrap;
+    }
+    .amst-room-dialog__error > span {
+      min-width: 0;
+      flex-basis: 180px;
+    }
+    .amst-dialog--room .amst-calendar__months {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--amst-space-0);
+    }
+    .amst-dialog--room[data-mode='dates'] .amst-room-dialog__fact {
+      min-height: 0;
+      padding: var(--amst-space-0);
+    }
+    .amst-dialog--room[data-mode='dates'] .amst-room-dialog__fact .amst-icon {
+      width: 16px;
+      height: 16px;
+      stroke-width: calc(16 / 12);
+    }
+    .amst-dialog--room[data-mode='dates'] .amst-room-dialog__fact[data-fact='guests'] .amst-icon {
+      width: 18px;
+      height: 18px;
+      stroke-width: calc(18 / 12);
+    }
+    .amst-dialog--room[data-mode='dates'] .amst-room-dialog__facts {
+      gap: var(--amst-space-6) var(--amst-space-16);
+    }
+
+    @media (min-width: 640px) {
+      .amst-dialog--room[data-mode='dates'] .amst-room-gallery {
+        order: -2;
+      }
+      .amst-dialog--room[data-mode='dates'] .amst-room-dialog__facts {
+        order: -1;
+      }
+    }
+
+    // Gallery: main photo with thumbnails on a wide viewport.
+    .amst-room-gallery {
+      min-width: 0;
+    }
+    .amst-room-gallery__main {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+    .amst-room-gallery__image,
+    .amst-room-gallery__thumbnail img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .amst-room-gallery__placeholder {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+    }
+    .amst-room-gallery__thumbnails {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--amst-space-8);
+      margin-top: var(--amst-space-8);
+    }
+    .amst-room-gallery__thumbnail {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 64px;
+      padding: var(--amst-space-0);
+      overflow: hidden;
+    }
+    .amst-room-gallery__more {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+    .amst-room-gallery__previous,
+    .amst-room-gallery__next,
+    .amst-room-gallery__counter {
+      display: none;
+    }
+
+    // Native radios retain their keyboard behavior behind the visible marks.
+    .amst-rate-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--amst-space-12);
+      padding: var(--amst-space-12);
+      min-width: 0;
+    }
+    .amst-rate-card.is-selected {
+      padding: calc(var(--amst-space-12) - 1px);
+    }
+    .amst-rate-card__input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: var(--amst-space-0);
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+    .amst-rate-card .amst-radio {
+      display: block;
+      flex: none;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+    }
+    .amst-rate-card__content {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      flex-direction: column;
+      gap: var(--amst-space-4);
+    }
+    .amst-rate-card__meal {
+      display: flex;
+      align-items: center;
+      gap: var(--amst-space-6);
+    }
+    .amst-rate-card__cancellation {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--amst-space-6);
+    }
+    .amst-rate-card__price {
+      display: flex;
+      flex: none;
+      flex-direction: column;
+      gap: var(--amst-space-0);
+      max-width: 40%;
+      text-align: end;
+    }
+
+    // Price breakdown, pay split and picked-date preview.
+    .amst-price-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-10);
+      padding: var(--amst-space-16);
+      min-width: 0;
+    }
+    .amst-price-box__lines {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-10);
+    }
+    .amst-price-box__row,
+    .amst-price-box__total,
+    .amst-room-dialog__selection-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--amst-space-12);
+    }
+    .amst-price-box__row > :last-child,
+    .amst-price-box__total > :last-child {
+      flex: none;
+      text-align: end;
+    }
+    .amst-price-box__pay-split {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-4);
+      padding: var(--amst-space-8) var(--amst-space-10);
+    }
+    .amst-price-box__book,
+    .amst-room-dialog__selection .amst-button {
+      width: 100%;
+    }
+    .amst-price-box__caption,
+    .amst-room-dialog__selection-caption {
+      text-align: center;
+    }
+    .amst-room-dialog__selection {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-10);
+      padding: var(--amst-space-14);
+    }
+
+    // The room dialog is independent of the embedding form's width.
+    @container amst-dialog (min-width: 860px) {
+      .amst-room-dialog__body {
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: var(--amst-space-32);
+      }
+      .amst-dialog--room[data-mode='dates'] .amst-room-dialog__body {
+        grid-template-columns: minmax(0, 1fr) 360px;
+      }
+    }
+
+    // A narrow viewport uses one full-screen sheet, preserving semantic content.
+    @media (max-width: 639px) {
+      .amst-dialog--room {
+        width: 100vw;
+        height: 100dvh;
+        max-height: none;
+        margin: var(--amst-space-0);
+      }
+      .amst-room-dialog__header {
+        gap: var(--amst-space-8);
+        padding: var(--amst-space-8) var(--amst-space-8) var(--amst-space-8) var(--amst-space-16);
+      }
+      .amst-room-dialog__close {
+        width: 44px;
+        height: 44px;
+      }
+      .amst-room-dialog__desktop-title,
+      .amst-room-dialog__header > .amst-badge {
+        display: none;
+      }
+      .amst-room-dialog__mobile-title {
+        display: inline;
+      }
+      .amst-room-dialog__body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: var(--amst-space-20);
+        padding: var(--amst-space-0) var(--amst-space-16) var(--amst-space-40);
+      }
+      .amst-room-dialog__info,
+      .amst-room-dialog__booking {
+        display: contents;
+      }
+      .amst-room-dialog__body > *,
+      .amst-room-dialog__info > *,
+      .amst-room-dialog__booking > * {
+        flex-shrink: 0;
+      }
+      .amst-room-gallery {
+        order: 0;
+        margin-inline: calc(-1 * var(--amst-space-16));
+        margin-bottom: calc(-1 * var(--amst-space-4));
+      }
+      .amst-room-gallery__main {
+        height: 240px;
+      }
+      .amst-room-dialog__name {
+        display: block;
+        order: 1;
+      }
+      .amst-room-dialog__error {
+        order: 2;
+      }
+      .amst-room-dialog__rates {
+        order: 3;
+      }
+      .amst-room-dialog__about {
+        order: 4;
+      }
+      .amst-room-dialog__facts {
+        order: 5;
+      }
+      .amst-room-dialog__amenities {
+        order: 6;
+      }
+      .amst-room-dialog__check-in {
+        order: 7;
+      }
+      .amst-room-dialog__cancellation {
+        order: 8;
+      }
+      .amst-price-box {
+        order: 9;
+        padding: var(--amst-space-0);
+      }
+      .amst-room-dialog__amenities-list {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .amst-room-gallery__thumbnails,
+      .amst-price-box__book,
+      .amst-price-box__caption {
+        display: none;
+      }
+      .amst-room-gallery__previous,
+      .amst-room-gallery__next {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        display: block;
+        width: 50%;
+        min-width: 44px;
+        min-height: 44px;
+        padding: var(--amst-space-0);
+      }
+      .amst-room-gallery__previous {
+        inset-inline-start: 0;
+      }
+      .amst-room-gallery__next {
+        inset-inline-end: 0;
+      }
+      .amst-room-gallery__counter {
+        position: absolute;
+        right: var(--amst-space-12);
+        bottom: var(--amst-space-12);
+        display: block;
+        padding: var(--amst-space-4) var(--amst-space-8);
+        pointer-events: none;
+      }
+      .amst-room-dialog__sticky {
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        display: block;
+        flex: none;
+        padding: var(--amst-space-12) var(--amst-space-16)
+          max(var(--amst-space-20), env(safe-area-inset-bottom));
+      }
+      .amst-room-dialog__sticky > div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--amst-space-12);
+      }
+      .amst-room-dialog__sticky > div > div {
+        min-width: 0;
+      }
+      .amst-room-dialog__sticky-price {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: var(--amst-space-4);
+      }
+      .amst-room-dialog__sticky .amst-button {
+        padding-inline: var(--amst-space-24);
+      }
+      .amst-room-dialog__sticky-subline {
+        margin-top: var(--amst-space-4);
+      }
+      .amst-dialog--room[data-mode='dates'] {
+        .amst-room-gallery__main {
+          height: 220px;
+        }
+        .amst-room-gallery__counter,
+        .amst-room-gallery__previous,
+        .amst-room-gallery__next {
+          display: none;
+        }
+        .amst-room-dialog__facts {
+          order: 2;
+        }
+        .amst-room-dialog__error {
+          order: 3;
+        }
+        .amst-room-dialog__availability {
+          order: 4;
+        }
+        .amst-room-dialog__about {
+          order: 5;
+        }
+      }
+    }
+  }
+}
+
+@mixin theme {
+  .amst-booking-form {
+    // Isolate title and content typography from host themes.
+    .amst-room-dialog__title,
+    .amst-room-dialog__name,
+    .amst-room-dialog__heading,
+    .amst-room-dialog__text,
+    .amst-room-dialog__units,
+    .amst-room-dialog__check-in-line,
+    .amst-room-dialog__selection-reason,
+    .amst-room-dialog__selection-caption,
+    .amst-price-box__lines,
+    .amst-price-box__row dt,
+    .amst-price-box__row dd,
+    .amst-room-dialog__sticky-subline,
+    .amst-price-box__caption {
+      margin: var(--amst-space-0);
+      padding: var(--amst-space-0);
+      font-family: var(--amst-font-family);
+      font-style: normal;
+      letter-spacing: normal;
+      text-transform: none;
+      text-decoration: none;
+      text-shadow: none;
+    }
+    .amst-dialog--room {
+      color: var(--amst-color-text-primary);
+      font-family: var(--amst-font-family);
+      background: var(--amst-color-bg-surface);
+      border: 0;
+      border-radius: var(--amst-radius-xl);
+      box-shadow: var(--amst-shadow-lg);
+      text-align: start;
+      &::backdrop {
+        background: var(--amst-color-overlay);
+      }
+    }
+    .amst-room-dialog__header {
+      border-bottom: 1px solid var(--amst-color-border-muted);
+    }
+    .amst-room-dialog__title {
+      @include amst-text(heading-md);
+      color: var(--amst-color-text-primary);
+    }
+    .amst-room-dialog__name {
+      @include amst-text(heading-lg);
+      color: var(--amst-color-text-primary);
+    }
+    .amst-room-dialog__heading {
+      @include amst-text(heading-sm);
+      color: var(--amst-color-text-primary);
+    }
+    .amst-room-dialog__text {
+      @include amst-text(body-md-long);
+      color: var(--amst-color-text-secondary);
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+    .amst-room-dialog__fact {
+      @include amst-text(label-sm);
+      color: var(--amst-color-text-secondary);
+      background: var(--amst-color-bg-subtle);
+      border-radius: var(--amst-radius-sm);
+    }
+    .amst-room-dialog__amenity,
+    .amst-room-dialog__check-in-line {
+      @include amst-text(body-md);
+      color: var(--amst-color-text-secondary);
+    }
+    .amst-room-dialog__units {
+      @include amst-text(body-sm);
+      color: var(--amst-color-text-muted);
+    }
+    .amst-room-dialog__amenity .amst-icon,
+    .amst-room-dialog__check-in-line .amst-icon,
+    .amst-room-dialog__units .amst-icon {
+      color: var(--amst-color-icon-default);
+    }
+    .amst-dialog--room[data-mode='dates'] .amst-room-dialog__fact .amst-icon {
+      color: var(--amst-color-icon-default);
+    }
+    .amst-dialog--room[data-mode='dates'] .amst-room-dialog__fact {
+      @include amst-text(body-md);
+      background: var(--amst-color-transparent);
+    }
+    .amst-room-dialog__close,
+    .amst-room-gallery__thumbnail,
+    .amst-room-gallery__previous,
+    .amst-room-gallery__next {
+      margin: var(--amst-space-0);
+      appearance: none;
+      font-family: var(--amst-font-family);
+      color: var(--amst-color-text-primary);
+      background: var(--amst-color-bg-surface);
+      border: 0;
+      border-radius: var(--amst-radius-md);
+      outline: none;
+      box-shadow: none;
+      text-shadow: none;
+      cursor: pointer;
+      &:focus-visible {
+        outline: 2px solid var(--amst-color-border-strong);
+        outline-offset: 2px;
+        box-shadow: var(--amst-focus-ring);
+      }
+    }
+    .amst-room-dialog__close {
+      border: 1px solid var(--amst-color-border-subtle);
+      &:hover {
+        background: var(--amst-color-bg-hover);
+      }
+    }
+    .amst-room-gallery__main {
+      border-radius: var(--amst-radius-md);
+    }
+    .amst-room-gallery__image,
+    .amst-room-gallery__thumbnail img {
+      margin: var(--amst-space-0);
+      border: 0;
+      border-radius: var(--amst-radius-none);
+      box-shadow: none;
+    }
+    .amst-room-gallery__placeholder {
+      color: var(--amst-color-icon-default);
+      background: var(--amst-color-placeholder-green);
+    }
+    .amst-room-gallery__more {
+      @include amst-text(strong-lg);
+      background: var(--amst-color-photo-counter);
+      color: var(--amst-color-text-on-accent);
+    }
+    .amst-room-gallery__counter {
+      @include amst-text(caption);
+      border-radius: var(--amst-radius-sm);
+      background: var(--amst-color-photo-counter);
+      color: var(--amst-color-text-on-accent);
+    }
+    .amst-room-gallery__previous,
+    .amst-room-gallery__next {
+      background: var(--amst-color-transparent);
+      border-radius: var(--amst-radius-none);
+      &:focus-visible {
+        outline-offset: -4px;
+      }
+    }
+
+    // Rates and their native radio focus states.
+    .amst-rate-card {
+      margin: var(--amst-space-0);
+      font-family: var(--amst-font-family);
+      text-transform: none;
+      letter-spacing: normal;
+      color: var(--amst-color-text-primary);
+      background: var(--amst-color-bg-surface);
+      border: 1px solid var(--amst-color-border-subtle);
+      border-radius: var(--amst-radius-md);
+      cursor: pointer;
+      &:hover {
+        background: var(--amst-color-bg-hover);
+      }
+      &.is-selected {
+        background: var(--amst-color-bg-hover);
+        border: 2px solid var(--amst-color-border-strong);
+      }
+    }
+    .amst-rate-card .amst-radio {
+      border: 1px solid var(--amst-color-border-default);
+      border-radius: 50%;
+      background: var(--amst-color-bg-surface);
+    }
+    .amst-rate-card__input:checked + .amst-radio {
+      border: 6px solid var(--amst-color-border-strong);
+    }
+    .amst-rate-card__input:focus-visible + .amst-radio {
+      outline: 2px solid var(--amst-color-border-strong);
+      outline-offset: 2px;
+      box-shadow: var(--amst-focus-ring);
+    }
+    .amst-rate-card__title {
+      @include amst-text(strong-md);
+    }
+    .amst-rate-card__meal {
+      @include amst-text(body-sm);
+      color: var(--amst-color-text-secondary);
+    }
+    .amst-rate-card__cancellation {
+      @include amst-text(body-sm);
+      color: var(--amst-color-text-muted);
+      &.is-free {
+        color: var(--amst-color-success-default);
+      }
+    }
+    .amst-rate-card__total {
+      @include amst-text(strong-lg);
+      color: var(--amst-color-text-primary);
+    }
+    .amst-rate-card__night {
+      @include amst-text(caption);
+      color: var(--amst-color-text-muted);
+    }
+
+    // Preserve the heading rhythm and give the action/caption their 14 px separation.
+    .amst-price-box > .amst-room-dialog__heading {
+      margin-bottom: var(--amst-space-2);
+    }
+    .amst-price-box > .amst-price-box__book,
+    .amst-price-box > .amst-price-box__caption {
+      margin-top: var(--amst-space-4);
+    }
+
+    // Price and pay split.
+    .amst-price-box,
+    .amst-room-dialog__selection {
+      border: 1px solid var(--amst-color-border-subtle);
+      border-radius: var(--amst-radius-box);
+    }
+    .amst-price-box__row,
+    .amst-room-dialog__selection-row,
+    .amst-room-dialog__selection-reason {
+      @include amst-text(body-md);
+      color: var(--amst-color-text-secondary);
+    }
+    .amst-price-box__total {
+      @include amst-text(strong-lg);
+      color: var(--amst-color-text-primary);
+    }
+    .amst-price-box__pay-split {
+      margin: var(--amst-space-0);
+      background: var(--amst-color-bg-subtle);
+      border-radius: var(--amst-radius-md);
+      .amst-price-box__row > :last-child {
+        @include amst-text(strong-md);
+        color: var(--amst-color-text-primary);
+      }
+    }
+    .amst-price-box__caption,
+    .amst-room-dialog__selection-caption,
+    .amst-room-dialog__sticky-subline {
+      @include amst-text(body-sm);
+      color: var(--amst-color-text-muted);
+    }
+    .amst-room-dialog__selection-price {
+      @include amst-text(heading-md);
+      color: var(--amst-color-text-primary);
+    }
+    .amst-room-dialog__sticky {
+      border-top: 1px solid var(--amst-color-border-subtle);
+      background: var(--amst-color-bg-surface);
+      box-shadow: var(--amst-shadow-sticky);
+    }
+    .amst-room-dialog__sticky-price {
+      @include amst-text(label-sm);
+      color: var(--amst-color-text-secondary);
+      strong {
+        @include amst-text(price-md);
+        color: var(--amst-color-text-primary);
+      }
+    }
+
+    // Full-screen sheet presentation.
+    @media (max-width: 639px) {
+      .amst-dialog--room[data-mode='dates'] .amst-room-dialog__fact {
+        @include amst-text(body-sm);
+      }
+      .amst-dialog--room[data-mode='dates'] .amst-room-dialog__fact[data-fact='guests'] .amst-icon {
+        width: 16px;
+        height: 16px;
+        stroke-width: calc(16 / 12);
+      }
+      .amst-dialog--room {
+        border-radius: var(--amst-radius-none);
+        box-shadow: none;
+      }
+      .amst-room-dialog__title {
+        @include amst-text(heading-sm);
+      }
+      .amst-room-dialog__close {
+        border: 0;
+      }
+      .amst-room-gallery__main {
+        border-radius: var(--amst-radius-none);
+      }
+      .amst-price-box {
+        border: 0;
+        border-radius: var(--amst-radius-none);
+      }
+    }
+  }
+}

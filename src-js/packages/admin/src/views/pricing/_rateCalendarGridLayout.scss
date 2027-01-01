@@ -1,0 +1,56 @@
+// Live rows and loading rows share tracks, borders and spacing.
+@mixin viewport {
+  overflow: auto;
+  max-height: calc(100vh - 240px);
+  scrollbar-color: var(--map-base-dusk-fill--1) var(--theme-divider);
+  scrollbar-width: thin;
+}
+
+@mixin table {
+  width: 100%;
+  min-width: calc(280px + var(--rate-days) * 80px);
+  box-sizing: border-box;
+  border-top: 1px solid var(--theme-divider);
+  border-left: 1px solid var(--theme-divider);
+}
+
+@mixin columns {
+  display: grid;
+  grid-template-columns: 280px repeat(var(--rate-days), minmax(80px, 1fr));
+}
+
+@mixin row {
+  @include columns;
+  grid-template-rows: minmax(68px, auto) auto;
+}
+
+@mixin border {
+  box-sizing: border-box;
+  border-right: 1px solid var(--theme-divider);
+  border-bottom: 1px solid var(--theme-divider);
+}
+
+@mixin cell {
+  @include border;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: 1 / span 2;
+  min-width: 0;
+}
+
+@mixin name-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  box-sizing: border-box;
+}
+
+@mixin stats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px 0;
+  border-top: 1px solid var(--theme-divider);
+}

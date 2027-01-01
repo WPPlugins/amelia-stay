@@ -1,0 +1,36 @@
+@mixin structure {
+  .amst-booking-form {
+    // Room benefits and the price lines of a rate.
+    .amst-room-card__benefits {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: var(--amst-space-4) var(--amst-space-14);
+      &:not(:has(> :not([hidden]))) {
+        display: none;
+      }
+    }
+    .amst-rate-card__totals,
+    .amst-room-card__original {
+      display: flex;
+      align-items: baseline;
+      gap: var(--amst-space-6);
+    }
+    .amst-rate-card__totals {
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+    .amst-room-card__original:not(:has(> :not([hidden]))) {
+      display: none;
+    }
+  }
+}
+
+@mixin theme {
+  .amst-booking-form {
+    .amst-price-box__row.is-discount dd,
+    .amst-summary__row.is-discount dd {
+      color: var(--amst-color-success-default);
+    }
+  }
+}

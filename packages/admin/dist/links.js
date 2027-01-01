@@ -1,0 +1,1 @@
+var e=`https://stay.wpamelia.com/docs`,t=`https://wordpress.org/support/plugin/amelia-stay/`,n=`https://wpamelia.com/privacy-policy/`,r=`https://wpamelia.com/terms-and-conditions/`,i=`https://wpamelia.com/privacy-policy/`;export{t as a,i,r as n,e as r,n as t};

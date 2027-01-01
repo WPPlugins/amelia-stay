@@ -1,0 +1,1 @@
+var e=()=>{let e=(e,n,r)=>{window.location.href=t(e,n,r)},t=(e,t,n)=>{let r=n?`&${new URLSearchParams(n).toString()}`:``,i=t?`#${t}`:``;return`admin.php?page=${encodeURIComponent(e)}${r}${i}`};return{redirectToWordPressAdminPage:e,getRedirectLink:t}};export{e as t};

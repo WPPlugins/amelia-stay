@@ -1,0 +1,239 @@
+@use './rate-price';
+@use './tokens';
+@use './search';
+@use './results';
+@use './room';
+@use './room-page';
+@use './details';
+@use './components/confirmation';
+
+@include results.structure;
+@include room.structure;
+.amst-booking {
+  width: 100%;
+
+  // Editor guidance
+  .amst-booking-notice {
+    margin: var(--amst-space-16) 0;
+    padding: var(--amst-space-16);
+    border: thin dashed var(--amst-color-border-default);
+    border-radius: var(--amst-radius-md);
+    background: var(--amst-color-bg-subtle);
+    color: var(--amst-color-text-muted);
+    font-family: var(--amst-font-family);
+    font-size: var(--amst-text-body-md-size);
+  }
+
+  // Guest message
+  .amst-booking-unavailable {
+    margin: var(--amst-space-16) 0;
+    color: var(--amst-color-text-primary);
+    font-family: var(--amst-font-family);
+    font-size: var(--amst-text-body-md-size);
+  }
+}
+
+.amst-booking-form {
+  container: amst-form / inline-size;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--amst-space-24);
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  &[hidden],
+  [hidden] {
+    display: none !important;
+  }
+
+  // Step headings, dialog titles and the search step take focus from script so screen readers
+  // announce them. They are not controls, so a theme's `:focus` outline would only draw a box.
+  :is(h2, h3, section)[tabindex='-1']:focus {
+    outline: none;
+  }
+
+  // Section card
+  .amst-booking-form__section,
+  .amst-payment {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--amst-space-16);
+    padding: var(--amst-space-24);
+  }
+
+  // Express checkout + OR divider
+  .amst-payment__express {
+    display: flex;
+    flex-direction: column;
+    gap: var(--amst-space-16);
+
+    // Until the gateway reports a button: rendered (wallets need a laid-out container) but out of the
+    // flow, invisible and without space or section gap
+    &:not(.is-available) {
+      position: absolute;
+      inset: 0 var(--amst-space-24) auto;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    // Hidden once a booking is pending or done; the element stays mounted
+    &.is-hidden {
+      display: none;
+    }
+  }
+
+  .amst-payment__divider {
+    display: flex;
+    align-items: center;
+    gap: var(--amst-space-12);
+
+    // Lines
+    &::before,
+    &::after {
+      flex: 1;
+      height: 1px;
+      content: '';
+    }
+  }
+
+  // Method cards
+  .amst-payment__methods {
+    display: flex;
+    flex-direction: column;
+    gap: var(--amst-space-14);
+  }
+
+  .amst-payment__method-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--amst-space-12);
+    cursor: pointer;
+  }
+
+  .amst-payment__method-mark {
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--amst-color-icon-default);
+  }
+
+  // Below the method's minimum amount: not selectable, the note says why
+  .amst-payment__method.is-unavailable .amst-payment__method-header {
+    cursor: not-allowed;
+  }
+
+  // Radio (the mark next to it is what the guest sees)
+  .amst-payment__radio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .amst-payment__radio-mark {
+    flex: none;
+    width: var(--amst-space-20);
+    height: var(--amst-space-20);
+    margin-top: calc(var(--amst-space-2) / 2);
+  }
+
+  .amst-payment__method-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--amst-space-2);
+  }
+
+  .amst-payment__method-title,
+  .amst-payment__method-subtitle,
+  .amst-payment__method-note {
+    display: block;
+  }
+
+  .amst-payment__method-note:empty {
+    display: none;
+  }
+
+  // Gateway content (shown only for the selected card)
+  .amst-payment__method-body {
+    display: none;
+    flex-direction: column;
+    gap: var(--amst-space-12);
+    margin-top: var(--amst-space-16);
+    padding-left: var(--amst-space-32);
+  }
+
+  .amst-payment__method.is-selected .amst-payment__method-body {
+    display: flex;
+  }
+
+  // A redirect method has no fields: its body holds only the error template, so it takes no room
+  // until an error is shown.
+  .amst-payment__method.is-selected .amst-payment__method-body:not(:has(> :not(template))) {
+    display: none;
+  }
+
+  .amst-payment__mount:empty {
+    display: none;
+  }
+
+  // Provider buttons in a vertical stack
+  [data-amst-mount='square-wallets'] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--amst-space-8);
+  }
+
+
+  .amst-payment__wallet--apple-pay {
+    // Safari draws Apple's button from these properties
+    display: block;
+    width: 100%;
+    height: var(--amst-button-height-md);
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--amst-radius-md);
+    cursor: pointer;
+    -webkit-appearance: -apple-pay-button;
+    -apple-pay-button-type: plain;
+    -apple-pay-button-style: black;
+  }
+
+  // Policy amount notice replaces the old pair of amount tiles.
+  .amst-payment__amount-notice {
+    min-width: 0;
+    > span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    > .amst-icon {
+      flex: none;
+    }
+  }
+
+  // Status and errors
+  .amst-payment__status:empty,
+  .amst-payment__error:empty {
+    display: none;
+  }
+
+  // The shared primary button owns appearance and busy feedback.
+  .amst-booking-form__submit {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@include details.structure;
+@include room-page.structure;
+@include confirmation.structure;
+
+@include rate-price.structure;

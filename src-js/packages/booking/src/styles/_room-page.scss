@@ -1,0 +1,405 @@
+@use './text' as *;
+
+@mixin structure {
+  .amst-booking-form {
+    // One DOM order becomes the compact reading order without duplicate rate radios.
+    .amst-page {
+      display: flex;
+      flex-direction: column;
+      gap: var(--amst-space-24);
+      padding: 0 var(--amst-space-20) var(--amst-summary-bar-height);
+    }
+    .amst-page__body,
+    .amst-page__content,
+    .amst-booking-box,
+    .amst-page__book-notice,
+    .amst-booking-box__pickers,
+    .amst-page__date-anchor {
+      display: contents;
+    }
+    .amst-page__desktop {
+      display: none;
+    }
+    .amst-page__header {
+      order: 1;
+    }
+    .amst-page__header .amst-room-dialog__facts {
+      margin-top: var(--amst-space-24);
+      gap: var(--amst-space-16);
+    }
+    .amst-page > .amst-page__compact {
+      order: 2;
+    }
+    .amst-page__rates,
+    .amst-page__status,
+    .amst-page__notice,
+    .amst-page__book-notice > * {
+      order: 3;
+    }
+    .amst-page .amst-room-dialog__about {
+      order: 4;
+    }
+    .amst-page__facts {
+      order: 5;
+    }
+    .amst-page .amst-room-dialog__amenities {
+      order: 6;
+    }
+    .amst-page__availability {
+      order: 7;
+      --amst-calendar-months: 1;
+    }
+    .amst-page .amst-room-dialog__check-in {
+      order: 8;
+    }
+    .amst-page .amst-room-dialog__cancellation {
+      order: 9;
+    }
+    .amst-page__price {
+      gap: var(--amst-space-10);
+      order: 10;
+      padding: 0;
+    }
+    .amst-page__sticky {
+      order: 11;
+    }
+    .amst-page__sticky > .amst-button {
+      flex: none;
+    }
+    .amst-page__nights {
+      align-items: center;
+    }
+    .amst-page__nights > :last-child {
+      display: flex;
+      align-items: center;
+      gap: var(--amst-space-6);
+    }
+    .amst-page__status-text {
+      display: block;
+    }
+    .amst-page__status .amst-notice {
+      padding: var(--amst-space-14);
+    }
+    .amst-page__status .amst-icon:has(use[href='#amst-i-calendar']) {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.5;
+    }
+    .amst-page__availability {
+      gap: var(--amst-space-12);
+    }
+    .amst-page-gallery {
+      position: relative;
+      margin-inline: calc(-1 * var(--amst-space-20));
+    }
+    .amst-page-gallery .amst-room-gallery__main {
+      height: 248px;
+    }
+    .amst-page-gallery__side {
+      display: none;
+    }
+    .amst-page-gallery__all {
+      position: absolute;
+      right: var(--amst-space-12);
+      bottom: var(--amst-space-12);
+    }
+    .amst-page-gallery .amst-room-gallery__previous,
+    .amst-page-gallery .amst-room-gallery__next {
+      display: block;
+      position: absolute;
+      inset-block: 0;
+      width: 50%;
+    }
+    .amst-page-gallery .amst-room-gallery__previous {
+      inset-inline-start: 0;
+    }
+    .amst-page-gallery .amst-room-gallery__next {
+      inset-inline-end: 0;
+    }
+    .amst-page .amst-room-dialog__amenities-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .amst-page-gallery .amst-room-gallery__counter {
+      display: block;
+      position: absolute;
+      right: auto;
+      left: var(--amst-space-12);
+      padding: var(--amst-space-4) var(--amst-space-8);
+      bottom: var(--amst-space-20);
+    }
+    .amst-dialog--gallery {
+      width: min(1040px, calc(100vw - var(--amst-space-24)));
+      max-width: none;
+      padding: 0;
+    }
+    .amst-dialog--gallery > img {
+      height: min(70dvh, 680px);
+      object-fit: contain;
+    }
+    .amst-dialog--gallery > :last-child {
+      justify-content: center;
+    }
+    .amst-page__availability .amst-calendar__months {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .amst-page__breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--amst-space-8);
+    }
+
+    // Medium: the booking box precedes the full-width information.
+    @container amst-form (min-width: 640px) {
+      .amst-page {
+        padding: 0;
+      }
+      .amst-page__header,
+      .amst-page-gallery,
+      .amst-page__body {
+        order: 0;
+      }
+      .amst-page__header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: var(--amst-space-16);
+      }
+      .amst-page__header .amst-room-dialog__facts {
+        margin-top: var(--amst-space-8);
+      }
+      .amst-page__compact,
+      .amst-page-gallery .amst-room-gallery__counter,
+      .amst-page-gallery .amst-room-gallery__previous,
+      .amst-page-gallery .amst-room-gallery__next {
+        display: none;
+      }
+      .amst-page__desktop {
+        display: flex;
+      }
+      .amst-price-box__caption.amst-page__desktop {
+        justify-content: center;
+      }
+      .amst-page__body,
+      .amst-page__content,
+      .amst-booking-box,
+      .amst-booking-box__pickers {
+        display: flex;
+        flex-direction: column;
+        gap: var(--amst-space-24);
+        min-width: 0;
+      }
+      .amst-booking-box {
+        padding: var(--amst-space-20);
+      }
+      .amst-booking-box,
+      .amst-booking-box__pickers {
+        gap: var(--amst-space-14);
+      }
+      .amst-booking-box .amst-search__dates {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .amst-page__date-anchor {
+        display: block;
+        position: relative;
+      }
+      .amst-page__date-anchor .amst-dialog--dates {
+        inset: calc(100% + var(--amst-space-14)) auto auto 0;
+        width: 640px;
+        max-width: calc(100vw - (2 * var(--amst-space-24)));
+      }
+      .amst-booking-box__intro {
+        flex-direction: column;
+      }
+      .amst-booking-box .amst-search__guests {
+        width: 100%;
+      }
+      .amst-booking-box .amst-picker {
+        width: 100%;
+      }
+      .amst-page-gallery {
+        display: grid;
+        gap: var(--amst-space-8);
+        height: 360px;
+        margin: 0;
+      }
+      .amst-page-gallery--mosaic {
+        grid-template-columns: minmax(0, 1fr) 232px;
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+      }
+      .amst-page-gallery .amst-room-gallery__main {
+        height: 100%;
+        grid-row: span 2;
+      }
+      .amst-page-gallery__side {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        min-height: 0;
+      }
+      .amst-page__availability {
+        --amst-calendar-months: 2;
+      }
+      .amst-page__availability .amst-calendar__months {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--amst-space-24);
+      }
+      .amst-page .amst-room-dialog__amenities-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    // Wide: the sticky box follows the information column.
+    @container amst-form (min-width: 960px) {
+      .amst-page__date-anchor .amst-dialog--dates {
+        inset-inline: auto 0;
+      }
+      .amst-page-gallery {
+        width: calc(100% - var(--amst-space-2));
+        height: 420px;
+      }
+      .amst-page-gallery--mosaic {
+        grid-template-columns: 2fr 1fr;
+      }
+      .amst-page__body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 384px;
+        gap: var(--amst-space-32);
+        align-items: start;
+      }
+      // Sticky makes the box a stacking context, so the date popover's own
+      // z-index only counts inside it; lift the box over the information
+      // column (e.g. the inline Availability calendar) painted after it.
+      .amst-booking-box {
+        order: 1;
+        position: sticky;
+        top: var(--amst-space-24);
+        z-index: 2;
+      }
+      .amst-page__availability .amst-calendar__months {
+        gap: var(--amst-space-32);
+      }
+    }
+  }
+}
+
+@mixin theme {
+  .amst-booking-form {
+    .amst-booking-box.amst-booking-form__section {
+      box-shadow: var(--amst-shadow-sm);
+    }
+    .amst-page__nights > :last-child {
+      @include amst-text(label-md);
+    }
+    .amst-page__nights .amst-icon {
+      color: var(--amst-color-icon-default);
+    }
+    .amst-page__breadcrumb {
+      @include amst-text(body-md);
+      color: var(--amst-color-text-muted);
+      > .amst-link {
+        @include amst-text(body-md);
+        color: var(--amst-color-accent-default);
+        text-decoration: underline;
+      }
+      > span[aria-current] {
+        @include amst-text(label-md);
+        color: var(--amst-color-text-primary);
+      }
+    }
+    .amst-page__header .amst-room-dialog__title {
+      @include amst-text(heading-lg);
+    }
+    .amst-page__facts .amst-room-dialog__fact .amst-icon {
+      width: 14px;
+      height: 14px;
+      stroke-width: 1.17;
+    }
+    .amst-page__header .amst-room-dialog__fact .amst-icon {
+      color: var(--amst-color-icon-default);
+    }
+    .amst-page__price > .amst-button {
+      margin-top: var(--amst-space-4);
+    }
+    .amst-page__header .amst-room-dialog__fact {
+      min-height: 0;
+      padding: 0;
+      background: none;
+      @include amst-text(body-sm);
+    }
+    .amst-page .amst-price-box__pay-split {
+      padding: var(--amst-space-8) var(--amst-space-10);
+    }
+    .amst-page__price {
+      border: 0;
+    }
+    .amst-page__availability > .amst-calendar {
+      margin-top: var(--amst-space-2);
+    }
+    .amst-page__availability > p {
+      color: var(--amst-color-text-muted);
+    }
+    .amst-page__status-text {
+      @include amst-text(body-md-long);
+      padding-top: var(--amst-space-2);
+    }
+    .amst-page-gallery {
+      overflow: hidden;
+    }
+    .amst-dialog--gallery {
+      background: var(--amst-color-bg-surface);
+      color: var(--amst-color-text-primary);
+      border: 0;
+      border-radius: var(--amst-radius-lg);
+      box-shadow: var(--amst-shadow-lg);
+    }
+    .amst-gallery-dialog__counter {
+      @include amst-text(body-md);
+    }
+    .amst-dialog--gallery::backdrop {
+      background: var(--amst-color-overlay);
+    }
+    @container amst-form (min-width: 640px) {
+      .amst-page__content > section:not(:first-child) {
+        padding-top: var(--amst-space-24);
+        border-top: 1px solid var(--amst-color-border-muted);
+      }
+      .amst-page__header .amst-room-dialog__title {
+        @include amst-text(heading-2xl);
+      }
+      .amst-page__header .amst-room-dialog__facts {
+        gap: var(--amst-space-16);
+      }
+      .amst-page__header .amst-room-dialog__fact {
+        @include amst-text(body-md);
+      }
+      .amst-page .amst-room-dialog__about > p {
+        @include amst-text(body-lg-long);
+      }
+      .amst-page-gallery,
+      .amst-page-gallery__side {
+        border-radius: var(--amst-radius-md);
+      }
+      .amst-booking-box .amst-page__rates {
+        gap: var(--amst-space-10);
+      }
+      .amst-booking-box .amst-page__rates > .amst-room-dialog__heading {
+        @include amst-text(strong-md);
+      }
+      .amst-booking-box .amst-page__rates > .amst-divider:first-child {
+        margin-bottom: var(--amst-space-4);
+      }
+      .amst-booking-box .amst-page__rates > .amst-divider:last-child {
+        margin-top: var(--amst-space-4);
+      }
+      .amst-booking-box__price > span {
+        font-size: var(--amst-text-label-md-size);
+      }
+      .amst-booking-box__price strong {
+        @include amst-text(price-xl);
+      }
+    }
+  }
+}

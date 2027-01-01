@@ -1,0 +1,16 @@
+{
+  "name": "@ameliastay/blocks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@ameliastay/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "sass": "^1.105.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.4"
+  }
+}

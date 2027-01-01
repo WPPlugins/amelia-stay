@@ -1,0 +1,173 @@
+@use './rate-price';
+@use './search-theme';
+@use './text' as *;
+@use './results';
+@use './room';
+@use './room-page';
+@use './details';
+@use './components/confirmation';
+
+@include results.theme;
+@include room.theme;
+// Guest booking form — look (`dist/assets/theme.css`).
+//
+// Colors, borders, radii and type, all from the `--amst-*` tokens in `style.scss`. A theme that
+// styles the form itself switches this file off (`ameliastay_booking_enqueue_theme_styles`).
+// Each rule also states the properties themes commonly set on bare elements (margins, text
+// transform, letter spacing, shadows), so the form looks the same in every theme.
+
+// Text set by a theme on headings, paragraphs, labels and lists
+@mixin plain-text {
+  margin: 0;
+  padding: 0;
+  font-family: var(--amst-font-family);
+  font-style: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+.amst-booking-form {
+  color: var(--amst-color-text-primary);
+  font-family: var(--amst-font-family);
+  text-align: start;
+  letter-spacing: normal;
+
+  // Section card
+  .amst-booking-form__section,
+  .amst-payment {
+    margin: 0;
+    background: var(--amst-color-bg-surface);
+    border: 1px solid var(--amst-color-border-subtle);
+    border-radius: var(--amst-radius-lg);
+    box-shadow: none;
+  }
+
+  .amst-payment__title {
+    @include plain-text;
+
+    @include amst-text(heading-md);
+  }
+
+  // Heading colour, in one place: inherited text loses to a theme's `h2, h3 { color }`
+  .amst-payment__title,
+  .amst-details__title,
+  .amst-details-card__title,
+  .amst-summary__title,
+  .amst-summary-sheet__title,
+  .amst-confirmation__title,
+  .amst-confirmation__section-title {
+    color: var(--amst-color-text-primary);
+  }
+
+  // OR divider
+  .amst-payment__divider {
+    @include plain-text;
+
+    color: var(--amst-color-text-muted);
+    font-size: var(--amst-text-label-sm-size);
+    text-transform: uppercase;
+
+    // Lines
+    &::before,
+    &::after {
+      background: var(--amst-color-border-subtle);
+    }
+  }
+
+  // Method cards
+  .amst-payment__methods {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .amst-payment__method {
+    margin: 0;
+    padding: var(--amst-space-16);
+    background: var(--amst-color-bg-surface);
+    border: 1px solid var(--amst-color-border-subtle);
+    border-radius: var(--amst-radius-md);
+
+    // Selected (one pixel less padding makes room for the thicker border)
+    &.is-selected {
+      padding: calc(var(--amst-space-16) - 1px);
+      background: var(--amst-color-bg-hover);
+      border: 2px solid var(--amst-color-border-strong);
+    }
+
+    // Locked or below the minimum amount
+    &.is-disabled:not(.is-selected) {
+      opacity: 0.6;
+    }
+
+    &.is-unavailable {
+      background: var(--amst-color-bg-surface);
+    }
+  }
+
+  .amst-payment__method-header {
+    @include plain-text;
+  }
+
+  // Radio
+  .amst-payment__radio-mark {
+    background: var(--amst-color-bg-surface);
+    border: 1px solid var(--amst-color-border-default);
+    border-radius: 50%;
+  }
+
+  .amst-payment__method.is-selected .amst-payment__radio-mark {
+    border: 6px solid var(--amst-color-accent-default);
+  }
+
+  .amst-payment__radio:focus-visible + .amst-payment__radio-mark {
+    outline: 2px solid var(--amst-color-accent-default);
+    outline-offset: 2px;
+  }
+
+  .amst-payment__method-title {
+    color: var(--amst-color-text-primary);
+    @include amst-text(heading-sm);
+  }
+
+  .amst-payment__method-subtitle {
+    color: var(--amst-color-text-muted);
+    @include amst-text(body-md);
+  }
+
+  .amst-payment__method-note {
+    color: var(--amst-color-text-muted);
+    @include amst-text(body-sm);
+  }
+
+  .amst-payment__help {
+    @include plain-text;
+
+    color: var(--amst-color-text-muted);
+    @include amst-text(body-sm);
+  }
+
+  // Status and errors
+  .amst-payment__status {
+    @include plain-text;
+
+    @include amst-text(body-md);
+  }
+
+  .amst-payment__status {
+    color: var(--amst-color-text-primary);
+  }
+
+  .amst-payment__error {
+    color: var(--amst-color-danger-default);
+  }
+}
+
+@include details.theme;
+@include room-page.theme;
+
+@include confirmation.theme;
+
+@include rate-price.theme;

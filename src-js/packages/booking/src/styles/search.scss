@@ -1,0 +1,470 @@
+// Search structure follows the form width; overlays also follow the viewport.
+.amst-booking-form {
+  .amst-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .amst-icon {
+    display: inline-block;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    vertical-align: middle;
+  }
+  @each $size in 14, 16, 18, 20, 24, 28 {
+    .amst-icon--#{$size} {
+      width: #{$size}px;
+      height: #{$size}px;
+      stroke-width: calc(#{$size} / 12);
+    }
+  }
+  .amst-button,
+  .amst-picker,
+  .amst-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--amst-space-8);
+  }
+  .amst-button {
+    flex: none;
+    padding: 0 var(--amst-space-24);
+    min-height: var(--amst-button-height-md);
+  }
+  .amst-button--lg {
+    min-height: var(--amst-button-height-lg);
+  }
+  .amst-button--sm {
+    min-height: var(--amst-button-height-sm);
+    padding-inline: var(--amst-space-16);
+  }
+  .amst-button--tertiary {
+    padding-inline: var(--amst-space-12);
+  }
+  .amst-button--tertiary.amst-button--lg {
+    padding-inline: var(--amst-space-16);
+  }
+  .amst-button--tertiary.amst-button--sm {
+    padding-inline: var(--amst-space-8);
+  }
+  .amst-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--amst-space-6);
+    min-height: 44px;
+  }
+  .amst-picker {
+    min-width: 0;
+    width: 100%;
+    height: var(--amst-input-height);
+    gap: var(--amst-space-10);
+    padding: 0 var(--amst-space-14);
+    justify-content: flex-start;
+  }
+  .amst-picker__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    text-align: start;
+  }
+  .amst-picker__value {
+    white-space: nowrap;
+  }
+  // The trigger's name comes from its content ("Check-in, Select date"). The comma stays inline:
+  // a block-level hidden element (`.amst-sr-only`) would add a space before it in the name.
+  .amst-picker__separator {
+    clip-path: inset(50%);
+  }
+  .amst-pill {
+    height: 32px;
+    padding: 0 var(--amst-space-12);
+    gap: var(--amst-space-6);
+    white-space: nowrap;
+  }
+  .amst-divider {
+    height: 1px;
+    flex: none;
+    width: 100%;
+  }
+  .amst-search {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--amst-space-10);
+    padding: var(--amst-space-12);
+    margin-bottom: var(--amst-space-16);
+  }
+  .amst-search__date-row {
+    display: contents;
+  }
+  .amst-search__dates,
+  .amst-dates__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--amst-space-8);
+  }
+  .amst-search__nights {
+    justify-self: end;
+  }
+  .amst-search__divider {
+    display: none;
+  }
+  .amst-search__guests {
+    position: relative;
+    min-width: 0;
+  }
+  .amst-search__submit {
+    width: 100%;
+  }
+  .amst-guests {
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline: 0;
+    z-index: 11;
+    display: flex;
+    flex-direction: column;
+    gap: var(--amst-space-16);
+    padding: var(--amst-space-20);
+  }
+  .amst-guests__row,
+  .amst-guests__stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--amst-space-8);
+  }
+  .amst-guests__labels {
+    display: flex;
+    flex-direction: column;
+    gap: var(--amst-space-2);
+  }
+  .amst-guests > .amst-button {
+    align-self: flex-end;
+  }
+  .amst-guests__step {
+    padding: 0;
+    min-height: 36px;
+    width: 36px;
+    height: 36px;
+  }
+  .amst-guests__stepper output {
+    min-width: var(--amst-space-24);
+    text-align: center;
+  }
+  .amst-guests__limit {
+    margin: 0;
+  }
+  .amst-guests__limit:empty {
+    display: none;
+  }
+  .amst-dialog--dates {
+    --amst-date-presentation: modal;
+    position: fixed;
+    inset: 0;
+    width: min(400px, calc(100vw - 48px));
+    max-width: none;
+    max-height: calc(100dvh - 48px);
+    margin: auto;
+    padding: var(--amst-space-16);
+    overflow: auto;
+    z-index: 10;
+  }
+  .amst-dialog--dates[open] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--amst-space-24);
+  }
+  .amst-dates__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--amst-space-8);
+  }
+  .amst-dates__close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+  // The sheet and the small dialog keep their footer on screen while the calendar scrolls; its top
+  // border replaces the divider.
+  .amst-dialog--dates > .amst-divider {
+    display: none;
+  }
+  .amst-dates__footer {
+    position: sticky;
+    // The sticky edge sits on the dialog's padding; the negative inset puts the footer on the sheet's edge.
+    bottom: calc(-1 * var(--amst-space-16));
+    display: flex;
+    flex-direction: column;
+    gap: var(--amst-space-16);
+    margin: 0 calc(-1 * var(--amst-space-16)) calc(-1 * var(--amst-space-16));
+    padding: var(--amst-space-16);
+    border-top: 1px solid;
+  }
+  .amst-dates__buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--amst-space-8);
+  }
+  .amst-calendar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--amst-space-14);
+  }
+  .amst-calendar__months {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--amst-space-8);
+  }
+  .amst-calendar__month {
+    min-width: 0;
+  }
+  .amst-calendar__header {
+    display: flex;
+    height: 40px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .amst-calendar__title {
+    flex: 1;
+    text-align: center;
+  }
+  .amst-calendar__nav,
+  .amst-calendar__spacer {
+    width: 44px;
+    height: 44px;
+    flex: none;
+  }
+  .amst-calendar__nav {
+    display: grid;
+    place-items: center;
+    padding: 0 var(--amst-space-6);
+  }
+  .amst-calendar__week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0;
+    margin-top: var(--amst-space-4);
+  }
+  .amst-calendar__weekdays {
+    margin-top: var(--amst-space-8);
+    height: 32px;
+    align-items: center;
+    text-align: center;
+  }
+  .amst-calendar__day {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 40px;
+    padding: 0;
+  }
+  .amst-calendar__day[aria-current='date']::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    bottom: 5px;
+    left: calc(50% - 2px);
+  }
+  .amst-calendar__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--amst-space-8) var(--amst-space-14);
+  }
+  .amst-calendar__legend > span {
+    display: flex;
+    align-items: center;
+    gap: var(--amst-space-6);
+  }
+  .amst-calendar__swatch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 18px;
+  }
+  .amst-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--amst-space-10);
+    padding: var(--amst-space-12) var(--amst-space-14);
+  }
+  .amst-notice > span {
+    flex: 1;
+  }
+  .amst-notice .amst-link {
+    flex: none;
+    align-items: flex-start;
+  }
+
+  // Medium: date row, then guests and action.
+  @container amst-form (min-width: 640px) {
+    .amst-search {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding: var(--amst-space-8);
+      gap: var(--amst-space-8);
+    }
+    .amst-search__date-row {
+      display: flex;
+      align-items: center;
+      gap: var(--amst-space-8);
+      grid-column: 1 / -1;
+      min-width: 0;
+    }
+    .amst-search__date-row > .amst-search__dates {
+      flex: 1;
+      min-width: 0;
+    }
+    .amst-search__date-row > .amst-search__nights {
+      flex: none;
+    }
+    .amst-search__nights {
+      align-self: center;
+    }
+    .amst-search__guests {
+      grid-column: 1;
+    }
+    .amst-search__submit {
+      width: auto;
+    }
+    .amst-guests {
+      width: 320px;
+      inset-inline-end: auto;
+    }
+    .amst-dialog--dates {
+      --amst-date-presentation: popover;
+      position: absolute;
+      inset: calc(100% + 14px) auto auto 0;
+      width: min(640px, 100%);
+      max-height: none;
+      padding: var(--amst-space-20);
+      margin: 0;
+    }
+    .amst-dialog--dates[open] {
+      gap: var(--amst-space-16);
+    }
+    .amst-dates__header,
+    .amst-dates__fields {
+      display: none;
+    }
+    .amst-calendar__months {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .amst-calendar__header {
+      height: 36px;
+    }
+    .amst-calendar__nav,
+    .amst-calendar__spacer {
+      height: 36px;
+      width: 36px;
+    }
+    .amst-dialog--dates > .amst-divider {
+      display: block;
+    }
+    .amst-dates__footer {
+      position: static;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--amst-space-8);
+      margin: 0;
+      padding: 0;
+      border-top: 0;
+    }
+    .amst-dates__buttons {
+      display: flex;
+    }
+    // Picks are kept as they are made and a picked check-out closes the popover: no Apply.
+    .amst-dates__apply {
+      display: none;
+    }
+  }
+  // Wide: all controls on one row.
+  @container amst-form (min-width: 960px) {
+    .amst-search {
+      display: flex;
+      align-items: center;
+    }
+    .amst-search__date-row {
+      display: contents;
+    }
+    .amst-search__date-row > .amst-search__dates {
+      flex: 2 1 var(--amst-space-8);
+    }
+    .amst-search__guests {
+      flex: 1;
+    }
+    .amst-search__divider {
+      display: block;
+      width: 1px;
+      height: 40px;
+      margin-inline: var(--amst-space-2);
+    }
+    .amst-calendar__months {
+      gap: var(--amst-space-32);
+    }
+  }
+  // A compact viewport uses the top layer as a full screen sheet.
+  @media (max-width: 639px) {
+    .amst-dialog--dates {
+      width: 100vw;
+      height: 100dvh;
+      max-height: none;
+      margin: 0;
+      border-radius: 0;
+      border: 0;
+    }
+    // A month shorter than the screen leaves the footer on the bottom edge, not under the legend (PR 17).
+    .amst-dates__footer {
+      margin-top: auto;
+    }
+  }
+}
+
+.amst-booking-form {
+  .amst-badge {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 var(--amst-space-10);
+    gap: var(--amst-space-6);
+  }
+  .amst-button[aria-busy='true'] {
+    pointer-events: none;
+  }
+  .amst-button[aria-busy='true']::before {
+    content: '';
+    width: 15px;
+    height: 15px;
+    margin: 1.5px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: amst-spin 0.8s linear infinite;
+  }
+  .amst-button[aria-busy='true'] > .amst-icon {
+    display: none;
+  }
+}
+@keyframes amst-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amst-booking-form .amst-button[aria-busy='true']::before {
+    animation: none;
+  }
+}

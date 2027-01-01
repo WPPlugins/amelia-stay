@@ -1,0 +1,186 @@
+.amst-divi-booking {
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #1e293b;
+  }
+
+  &__identity {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    min-width: 0;
+  }
+
+  &__scope {
+    color: #475569;
+    font-size: 12px;
+    text-align: end;
+  }
+
+  &__preview {
+    padding: 16px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  &__state {
+    padding: 20px 16px;
+    color: #475569;
+    font-size: 13px;
+
+    &--error {
+      color: #b91c1c;
+    }
+
+    p {
+      margin: 0 0 8px;
+    }
+  }
+
+  &__retry {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover {
+      background: #f8fafc;
+    }
+  }
+
+  dialog:not([open]) {
+    display: none;
+  }
+}
+
+.amst-divi-booking-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &__loading {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  &__notice {
+    padding: 10px 12px;
+    border-left: 3px solid #d97706;
+    border-radius: 4px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 12px;
+    line-height: 1.45;
+
+    &--error {
+      border-left-color: #dc2626;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  &__retry {
+    margin-top: 8px;
+    padding: 4px 10px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  &__link {
+    display: inline-block;
+    margin-top: 6px;
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  &__field--disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  &__checklist-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__checklist-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &__clear {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  &__checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: #ffffff;
+
+    &--disabled {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+  }
+
+  &__checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #1e293b;
+    cursor: pointer;
+
+    input[type='checkbox'] {
+      margin: 0;
+    }
+  }
+}

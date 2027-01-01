@@ -1,0 +1,1 @@
+var e={pageNotice:null,supportUrl:null,settingsSections:[],paymentsNote:!0};export{e as t};

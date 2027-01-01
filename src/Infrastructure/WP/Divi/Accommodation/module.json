@@ -1,0 +1,123 @@
+{
+  "name": "ameliastay/divi-accommodation",
+  "title": "Amelia Stay Accommodation Page",
+  "titles": "Amelia Stay Accommodation Pages",
+  "category": "module",
+  "moduleClassName": "amst_divi_accommodation",
+  "moduleOrderClassName": "amst_divi_accommodation",
+  "moduleIcon": "ameliastay/accommodation",
+  "attributes": {
+    "module": {
+      "type": "object",
+      "selector": "{{selector}}",
+      "default": {
+        "meta": {
+          "adminLabel": {
+            "desktop": {
+              "value": "Amelia Stay Accommodation Page"
+            }
+          }
+        }
+      },
+      "settings": {
+        "meta": {
+          "adminLabel": {}
+        },
+        "advanced": {
+          "htmlAttributes": {}
+        },
+        "decoration": {
+          "background": {},
+          "sizing": {},
+          "spacing": {},
+          "border": {},
+          "boxShadow": {},
+          "filters": {},
+          "transform": {},
+          "animation": {},
+          "overflow": {},
+          "disabledOn": {},
+          "transition": {},
+          "position": {},
+          "zIndex": {},
+          "scroll": {},
+          "sticky": {}
+        }
+      }
+    },
+    "propertyId": {
+      "type": "object",
+      "default": {
+        "innerContent": {
+          "desktop": {
+            "value": "0"
+          }
+        }
+      },
+      "settings": {
+        "innerContent": {
+          "groupType": "group-item",
+          "item": {
+            "groupName": "mainContent",
+            "priority": 10,
+            "render": true,
+            "attrName": "propertyId.innerContent",
+            "label": "Property",
+            "description": "Choose which property this accommodation belongs to, or use the default active property.",
+            "features": {
+              "hover": false,
+              "responsive": false,
+              "sticky": false
+            },
+            "component": {
+              "name": "divi/select",
+              "type": "field"
+            }
+          }
+        }
+      }
+    },
+    "accommodationTypeId": {
+      "type": "object",
+      "default": {
+        "innerContent": {
+          "desktop": {
+            "value": "0"
+          }
+        }
+      },
+      "settings": {
+        "innerContent": {
+          "groupType": "group-item",
+          "item": {
+            "groupName": "mainContent",
+            "priority": 20,
+            "render": true,
+            "attrName": "accommodationTypeId.innerContent",
+            "label": "Accommodation type",
+            "description": "Choose the accommodation type displayed on this page.",
+            "features": {
+              "hover": false,
+              "responsive": false,
+              "sticky": false
+            },
+            "component": {
+              "name": "divi/select",
+              "type": "field"
+            }
+          }
+        }
+      }
+    },
+    "ratePlanId": {
+      "type": "object",
+      "default": {
+        "innerContent": {
+          "desktop": {
+            "value": "0"
+          }
+        }
+      }
+    }
+  }
+}

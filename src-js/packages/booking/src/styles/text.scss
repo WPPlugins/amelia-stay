@@ -1,0 +1,38 @@
+@use 'sass:map';
+$weights: (
+  heading-2xl: 600,
+  heading-xl: 600,
+  heading-lg: 600,
+  heading-md: 600,
+  heading-sm: 600,
+  strong-lg: 700,
+  strong-md: 600,
+  label-lg: 500,
+  label-md: 500,
+  label-sm: 500,
+  label-xs: 500,
+  label-overline: 600,
+  body-lg: 400,
+  body-lg-long: 400,
+  body-md: 400,
+  body-md-long: 400,
+  body-md-strike: 400,
+  body-sm: 400,
+  caption: 400,
+  caption-xs: 400,
+  price-lg: 600,
+  price-xl: 600,
+  price-md: 600,
+);
+@mixin amst-text($name) {
+  font-size: var(--amst-text-#{$name}-size);
+  line-height: var(--amst-text-#{$name}-line);
+  font-weight: map.get($weights, $name);
+  @if $name == body-md-strike {
+    text-decoration: line-through;
+  }
+  @if $name == label-overline {
+    letter-spacing: 0.72px;
+    text-transform: uppercase;
+  }
+}
